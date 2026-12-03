@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Science Quest 2.0 - The Lost Energy Crystals</title>
+
+<link rel="stylesheet" href="game.css">
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+<a href="student.html" class="back-btn">
+← Dashboard
+</a>
+
+<div class="game-brand">
+SCIENCE QUEST 2.0
+</div>
+
+<button id="soundBtn" class="sound-btn"
+aria-label="Aktifkan atau nonaktifkan suara">
+🔊
+</button>
+
+</header>
+
+<!-- HALAMAN PEMBUKA -->
+
+<section id="welcomeScreen" class="screen active">
+
+<div class="hero">
+
+<div class="floating-crystals">
+<span>💎</span>
+<span>🔮</span>
+<span>💎</span>
+</div>
+
+<div class="subtitle">
+AN EPIC SCIENCE ADVENTURE
+</div>
+
+<h1>SCIENCE<br>QUEST 2.0</h1>
+
+<h2>The Lost Energy Crystals</h2>
+
+<p>
+Lima kristal energi telah menghilang!
+Dunia Science Quest membutuhkan
+seorang penjelajah pemberani untuk
+mengembalikan keseimbangannya.
+</p>
+
+<p>
+Gunakan pengetahuan tentang getaran,
+gelombang, dan bunyi untuk
+menyelamatkan dunia!
+</p>
+
+<div class="avatar-section">
+
+<h3>Pilih Karaktermu</h3>
+
+<div class="avatars">
+
+<button class="avatar selected"
+data-avatar="🧑‍🚀"
+aria-label="Astronaut">
+🧑‍🚀
+<span>Astronaut</span>
+</button>
+
+<button class="avatar"
+data-avatar="🧙"
+aria-label="Wizard">
+🧙
+<span>Wizard</span>
+</button>
+
+<button class="avatar"
+data-avatar="🥷"
+aria-label="Ninja">
+🥷
+<span>Ninja</span>
+</button>
+
+<button class="avatar"
+data-avatar="🧑‍🔬"
+aria-label="Scientist">
+🧑‍🔬
+<span>Scientist</span>
+</button>
+
+</div>
+
+</div>
+
+<label for="playerName">
+Nama Penjelajah
+</label>
+
+<input id="playerName"
+type="text"
+maxlength="50"
+placeholder="Masukkan namamu"
+autocomplete="off">
+
+<button id="startBtn" class="primary-btn">
+⚔️ Mulai Petualangan
+</button>
+
+<p id="welcomeMessage"
+aria-live="polite"></p>
+
+<button id="continueBtn"
+class="secondary-btn" hidden>
+Lanjutkan Petualangan
+</button>
+
+</div>
+
+</section>
+
+<!-- STATUS PEMAIN -->
+
+<section id="playerHUD" class="hud" hidden>
+
+<div class="player-info">
+<span id="playerAvatar">🧑‍🚀</span>
+<span id="displayName">Penjelajah</span>
+</div>
+
+<div class="stat">
+🪙 <span id="coinCount">0</span>
+</div>
+
+<div class="stat">
+⚡ <span id="xpCount">0</span> XP
+</div>
+
+<div class="stat">
+💎 <span id="crystalCount">0</span>/5
+</div>
+
+</section>
+
+<!-- PETA DUNIA -->
+
+<section id="mapScreen" class="screen">
+
+<div class="section-heading">
+
+<h1>🗺️ World Map</h1>
+
+<p>
+Jelajahi lima wilayah dan
+kumpulkan seluruh kristal energi.
+</p>
+
+</div>
+
+<div class="progress-container">
+
+<div class="progress-label">
+Progres Petualangan
+<span id="progressText">0%</span>
+</div>
+
+<div class="progress-track">
+<div id="progressBar"></div>
+</div>
+
+</div>
+
+<div class="world-map">
+
+<button class="world forest"
+data-level="1">
+
+<div class="world-icon">🌳</div>
+
+<div class="level-number">LEVEL 01</div>
+
+<h2>Vibration Forest</h2>
+
+<p>Hutan Getaran</p>
+
+<div class="world-crystal">💚</div>
+
+<span class="level-status">
+Mulai Misi
+</span>
+
+</button>
+
+<button class="world island locked"
+data-level="2" disabled>
+
+<div class="world-icon">🏝️</div>
+
+<div class="level-number">LEVEL 02</div>
+
+<h2>Wave Island</h2>
+
+<p>Pulau Gelombang</p>
+
+<div class="world-crystal">💙</div>
+
+<span class="level-status">
+🔒 Terkunci
+</span>
+
+</button>
+
+<button class="world ocean locked"
+data-level="3" disabled>
+
+<div class="world-icon">🌊</div>
+
+<div class="level-number">LEVEL 03</div>
+
+<h2>Sound Ocean</h2>
+
+<p>Samudra Bunyi</p>
+
+<div class="world-crystal">🩵</div>
+
+<span class="level-status">
+🔒 Terkunci
+</span>
+
+</button>
+
+<button class="world laboratory locked"
+data-level="4" disabled>
+
+<div class="world-icon">🧪</div>
+
+<div class="level-number">LEVEL 04</div>
+
+<h2>Mystery Laboratory</h2>
+
+<p>Laboratorium Misteri</p>
+
+<div class="world-crystal">💜</div>
+
+<span class="level-status">
+🔒 Terkunci
+</span>
+
+</button>
+
+<button class="world kingdom locked"
+data-level="5" disabled>
+
+<div class="world-icon">🏰</div>
+
+<div class="level-number">LEVEL 05</div>
+
+<h2>Science Kingdom</h2>
+
+<p>Kerajaan Sains</p>
+
+<div class="world-crystal">💛</div>
+
+<span class="level-status">
+🔒 Terkunci
+</span>
+
+</button>
+
+</div>
+
+</section>
+
+<!-- ARENA PERMAINAN -->
+
+<section id="missionScreen" class="screen">
+
+<div class="mission-header">
+
+<button id="backMapBtn"
+class="secondary-btn">
+← Peta Dunia
+</button>
+
+<div id="missionNumber">
+Misi 1
+</div>
+
+</div>
+
+<div id="missionTitle"></div>
+
+<div id="missionStory"
+class="story-box"></div>
+
+<div id="missionArena"
+class="mission-arena"></div>
+
+<div id="missionControls"
+class="mission-controls"></div>
+
+<div id="missionFeedback"
+class="feedback"
+aria-live="polite"></div>
+
+<div class="mission-actions">
+
+<button id="hintBtn"
+class="secondary-btn">
+💡 Petunjuk
+</button>
+
+<button id="checkBtn"
+class="primary-btn">
+Periksa Jawaban
+</button>
+
+<button id="nextMissionBtn"
+class="primary-btn" hidden>
+Misi Berikutnya →
+</button>
+
+</div>
+
+<div id="hintBox"
+class="hint-box" hidden></div>
+
+</section>
+
+<!-- PENGHARGAAN LEVEL -->
+
+<section id="rewardScreen" class="screen">
+
+<div class="reward-card">
+
+<div class="reward-icon"
+id="rewardCrystal">
+💎
+</div>
+
+<h1>MISSION COMPLETE!</h1>
+
+<h2 id="rewardTitle">
+Kristal Berhasil Ditemukan!
+</h2>
+
+<p id="rewardDescription"></p>
+
+<div class="reward-stats">
+
+<div>
+🪙
+<h3 id="rewardCoins">0</h3>
+<p>Koin</p>
+</div>
+
+<div>
+⚡
+<h3 id="rewardXP">0</h3>
+<p>XP</p>
+</div>
+
+</div>
+
+<div class="stars" id="rewardStars">
+⭐ ⭐ ⭐
+</div>
+
+<button id="returnMapBtn"
+class="primary-btn">
+Lanjutkan Petualangan →
+</button>
+
+</div>
+
+</section>
+
+<!-- HALAMAN KEMENANGAN -->
+
+<section id="victoryScreen" class="screen">
+
+<div class="victory-card">
+
+<div class="trophy">🏆</div>
+
+<h1>SCIENCE MASTER</h1>
+
+<h2>Selamat, Penjelajah!</h2>
+
+<p id="victoryName"></p>
+
+<p>
+Kamu telah berhasil mengumpulkan
+lima kristal energi dan menyelamatkan
+dunia Science Quest!
+</p>
+
+<div class="final-crystals">
+💚 💙 🩵 💜 💛
+</div>
+
+<div class="final-score">
+
+<p>Total Koin</p>
+<h2 id="finalCoins">0</h2>
+
+<p>Total XP</p>
+<h2 id="finalXP">0</h2>
+
+</div>
+
+<button id="certificateBtn"
+class="primary-btn">
+📜 Lihat Sertifikat
+</button>
+
+<a href="simulasi.html"
+class="primary-btn">
+🔬 Lanjut ke Laboratorium Virtual
+</a>
+
+<button id="replayBtn"
+class="secondary-btn">
+🔄 Main Lagi
+</button>
+
+</div>
+
+</section>
+
+<!-- SERTIFIKAT -->
+
+<section id="certificateScreen" class="screen">
+
+<div id="certificate"
+class="certificate">
+
+<div class="certificate-icon">
+🏅
+</div>
+
+<h1>CERTIFICATE OF ACHIEVEMENT</h1>
+
+<p>Diberikan kepada</p>
+
+<h2 id="certificateName">
+Nama Penjelajah
+</h2>
+
+<p>
+Atas keberhasilannya menyelesaikan
+seluruh misi pembelajaran
+Getaran, Gelombang, dan Bunyi.
+</p>
+
+<h2>SCIENCE MASTER</h2>
+
+<p>Science Quest 2.0</p>
+
+<p id="certificateDate"></p>
+
+</div>
+
+<button id="printBtn"
+class="primary-btn">
+🖨️ Cetak Sertifikat
+</button>
+
+<button id="backVictoryBtn"
+class="secondary-btn">
+← Kembali
+</button>
+
+</section>
+
+<div id="toast"
+class="toast"
+aria-live="polite"></div>
+
+<footer>
+Science Quest 2.0 © 2026
+<br>
+Learn, Explore & Discover
+</footer>
+
+<script src="game.js"></script>
+
+</body>
+</html>
