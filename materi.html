@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materi IPA - Science Quest</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:'Segoe UI',Arial,sans-serif;
+background:#effaf5;
+color:#183e42;
+}
+
+header{
+background:linear-gradient(135deg,#064e3b,#10b981);
+color:white;
+padding:30px;
+border-radius:0 0 30px 30px;
+}
+
+header a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+.container{
+max-width:950px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:20px;
+margin-bottom:20px;
+box-shadow:0 5px 20px #0000000d;
+}
+
+h2{color:#087f73}
+
+p,li{line-height:1.8}
+
+.tabs{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-bottom:20px;
+}
+
+button{
+border:none;
+padding:14px 20px;
+border-radius:12px;
+background:#087f73;
+color:white;
+font:inherit;
+font-weight:bold;
+cursor:pointer;
+}
+
+.tabs button{
+flex:1;
+}
+
+.tabs button[aria-pressed="true"]{
+background:#064e3b;
+outline:3px solid #a7f3d0;
+}
+
+.formula{
+background:#dcfce7;
+padding:20px;
+border-radius:15px;
+font-size:22px;
+font-weight:bold;
+text-align:center;
+margin:15px 0;
+}
+
+.example{
+background:#fff4d6;
+padding:20px;
+border-radius:15px;
+margin:15px 0;
+}
+
+.fact{
+background:#e0f2fe;
+padding:20px;
+border-radius:15px;
+margin:15px 0;
+}
+
+.illustration{
+background:#f0fdf4;
+padding:15px;
+border-radius:15px;
+text-align:center;
+}
+
+svg{
+width:100%;
+max-width:500px;
+height:auto;
+}
+
+details{
+background:#f0fdf4;
+padding:15px;
+border-radius:12px;
+margin:12px 0;
+}
+
+summary{
+cursor:pointer;
+font-weight:bold;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:12px;
+border:1px solid #cbd5e1;
+text-align:left;
+}
+
+th{
+background:#dcfce7;
+}
+
+input{
+width:100%;
+padding:12px;
+border:1px solid #94a3b8;
+border-radius:10px;
+font:inherit;
+margin:10px 0;
+}
+
+.next{
+display:block;
+width:100%;
+margin-top:20px;
+}
+
+footer{
+text-align:center;
+padding:25px;
+color:#64748b;
+font-size:13px;
+}
+
+[hidden]{display:none!important}
+
+@media(max-width:500px){
+.card{padding:18px}
+.container{padding:12px}
+header{padding:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="student.html">← Dashboard Siswa</a>
+<h1>📚 Materi Pembelajaran</h1>
+<p>Getaran, Gelombang, dan Bunyi</p>
+<p>IPA Kelas VIII SMP | Fase D</p>
+</header>
+
+<main class="container">
+
+<div class="card">
+<h2>👋 Ayo Menjelajah Sains!</h2>
+<p>
+Pernahkah kamu bermain ayunan, memetik
+senar gitar, melihat ombak, atau mendengar
+gema? Semua fenomena tersebut berkaitan
+dengan getaran, gelombang, dan bunyi.
+Mari kita pelajari bagaimana fenomena
+tersebut terjadi.
+</p>
+</div>
+
+<nav class="tabs">
+<button aria-pressed="true"
+onclick="openTab('getaran',this)">
+⏱️ Getaran
+</button>
+
+<button aria-pressed="false"
+onclick="openTab('gelombang',this)">
+🌊 Gelombang
+</button>
+
+<button aria-pressed="false"
+onclick="openTab('bunyi',this)">
+🔊 Bunyi
+</button>
+</nav>
+
+<!-- MATERI GETARAN -->
+
+<section id="getaran" class="materi">
+
+<div class="card">
+<h2>1. Pengertian Getaran</h2>
+
+<p>
+Getaran adalah gerak bolak-balik secara
+teratur melalui titik keseimbangan.
+Benda yang bergetar bergerak dari satu
+posisi menuju posisi lain dan kembali
+ke posisi awal.
+</p>
+
+<div class="illustration">
+
+<svg viewBox="0 0 320 220"
+role="img" aria-label="Ilustrasi bandul A B C">
+
+<rect x="110" y="10" width="100"
+height="12" rx="4" fill="#475569"/>
+
+<line x1="160" y1="22" x2="65" y2="155"
+stroke="#94a3b8" stroke-width="3"/>
+
+<line x1="160" y1="22" x2="160" y2="185"
+stroke="#087f73" stroke-width="3"/>
+
+<line x1="160" y1="22" x2="255" y2="155"
+stroke="#94a3b8" stroke-width="3"/>
+
+<path d="M65 155 Q160 215 255 155"
+fill="none" stroke="#64748b"
+stroke-dasharray="5 5"/>
+
+<circle cx="65" cy="155" r="15" fill="#f59e0b"/>
+<circle cx="160" cy="185" r="15" fill="#10b981"/>
+<circle cx="255" cy="155" r="15" fill="#f59e0b"/>
+
+<g font-size="15" text-anchor="middle"
+fill="#183e42">
+<text x="65" y="185">A</text>
+<text x="160" y="215">B</text>
+<text x="255" y="185">C</text>
+</g>
+
+</svg>
+
+<p><b>Ilustrasi posisi bandul</b></p>
+</div>
+
+<p>
+Titik B merupakan titik keseimbangan,
+sedangkan A dan C merupakan posisi
+simpangan maksimum.
+</p>
+
+<div class="formula">
+1 getaran = A → B → C → B → A
+</div>
+
+<h3>Contoh Getaran</h3>
+
+<ul>
+<li>Gerakan ayunan di taman.</li>
+<li>Senar gitar yang dipetik.</li>
+<li>Bandul jam yang bergerak.</li>
+<li>Getaran membran pengeras suara.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>2. Besaran dalam Getaran</h2>
+
+<h3>A. Amplitudo (A)</h3>
+<p>
+Amplitudo adalah simpangan maksimum
+benda dari titik keseimbangannya.
+Amplitudo simpangan linear dapat
+dinyatakan dalam meter.
+</p>
+
+<h3>B. Frekuensi (f)</h3>
+<p>
+Frekuensi adalah jumlah getaran
+yang terjadi setiap satu sekon.
+Satuannya adalah Hertz (Hz).
+</p>
+
+<div class="formula">f = n / t</div>
+
+<h3>C. Periode (T)</h3>
+<p>
+Periode adalah waktu yang diperlukan
+untuk melakukan satu getaran penuh.
+Satuannya adalah sekon (s).
+</p>
+
+<div class="formula">T = t / n</div>
+
+<h3>Hubungan Frekuensi dan Periode</h3>
+
+<div class="formula">
+f = 1 / T<br>
+T = 1 / f
+</div>
+
+<p>Keterangan:</p>
+
+<ul>
+<li>f = frekuensi (Hz)</li>
+<li>T = periode (s)</li>
+<li>n = jumlah getaran</li>
+<li>t = waktu (s)</li>
+</ul>
+
+<div class="example">
+<h3>🧮 Contoh Soal</h3>
+<p>
+Sebuah bandul melakukan 30 getaran
+dalam waktu 10 sekon. Tentukan
+frekuensi dan periodenya.
+</p>
+
+<b>Penyelesaian:</b>
+
+<p>
+f = n / t<br>
+f = 30 / 10<br>
+<b>f = 3 Hz</b>
+</p>
+
+<p>
+T = t / n<br>
+T = 10 / 30<br>
+<b>T ≈ 0,33 sekon</b>
+</p>
+</div>
+
+<div class="fact">
+<h3>💡 Tahukah Kamu?</h3>
+<p>
+Pada bandul sederhana dengan simpangan
+kecil, semakin panjang tali bandul,
+semakin besar periodenya dan semakin
+kecil frekuensinya.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- MATERI GELOMBANG -->
+
+<section id="gelombang" class="materi" hidden>
+
+<div class="card">
+
+<h2>3. Pengertian Gelombang</h2>
+
+<p>
+Gelombang adalah rambatan gangguan
+yang membawa energi tanpa menyebabkan
+perpindahan materi secara keseluruhan.
+Pada gelombang mekanik, partikel medium
+bergetar di sekitar titik keseimbangannya.
+</p>
+
+<h3>A. Berdasarkan Medium Perambatan</h3>
+
+<details open>
+<summary>Gelombang Mekanik</summary>
+<p>
+Gelombang yang memerlukan medium
+untuk merambat, misalnya gelombang
+bunyi, tali, dan air.
+</p>
+</details>
+
+<details>
+<summary>Gelombang Elektromagnetik</summary>
+<p>
+Gelombang yang dapat merambat tanpa
+medium, misalnya cahaya, gelombang
+radio, dan sinar-X.
+</p>
+</details>
+
+<h3>B. Berdasarkan Arah Getar</h3>
+
+<h3>Gelombang Transversal</h3>
+
+<p>
+Gelombang transversal memiliki arah
+getar yang tegak lurus terhadap
+arah rambat gelombang.
+</p>
+
+<div class="illustration">
+
+<svg viewBox="0 0 340 200"
+role="img" aria-label="Gelombang transversal">
+
+<line x1="10" y1="100" x2="330" y2="100"
+stroke="#94a3b8" stroke-dasharray="5 5"/>
+
+<path d="M10 100
+Q50 0 90 100
+T170 100
+T250 100
+T330 100"
+fill="none" stroke="#2563eb"
+stroke-width="4"/>
+
+<line x1="50" y1="50" x2="50" y2="100"
+stroke="#dc2626" stroke-width="2"/>
+
+<line x1="50" y1="25" x2="210" y2="25"
+stroke="#087f73" stroke-width="2"/>
+
+<g fill="#183e42" font-size="12">
+<text x="35" y="43">Puncak</text>
+<text x="100" y="170">Lembah</text>
+<text x="57" y="78">A</text>
+<text x="115" y="18">λ</text>
+<text x="210" y="190">Arah rambat →</text>
+</g>
+
+</svg>
+
+<p><b>Ilustrasi gelombang transversal</b></p>
+
+</div>
+
+<p>
+Contoh: gelombang pada tali
+dan gelombang cahaya.
+</p>
+
+<h3>Gelombang Longitudinal</h3>
+
+<p>
+Gelombang longitudinal memiliki arah
+getar yang sejajar dengan arah rambatnya.
+Gelombang ini terdiri atas rapatan
+dan renggangan.
+</p>
+
+<div class="illustration">
+
+<svg viewBox="0 0 340 120"
+role="img" aria-label="Rapatan dan renggangan">
+
+<g stroke="#087f73" stroke-width="3">
+<path d="M15 30 V80 M22 30 V80
+M29 30 V80 M36 30 V80 M43 30 V80
+M65 30 V80 M90 30 V80 M115 30 V80
+M140 30 V80 M147 30 V80 M154 30 V80
+M161 30 V80 M168 30 V80
+M190 30 V80 M215 30 V80 M240 30 V80
+M265 30 V80 M272 30 V80 M279 30 V80
+M286 30 V80 M293 30 V80"/>
+</g>
+
+<g fill="#183e42" font-size="12">
+<text x="8" y="20">Rapatan</text>
+<text x="65" y="100">Renggangan</text>
+<text x="130" y="20">Rapatan</text>
+<text x="220" y="115">Arah rambat →</text>
+</g>
+
+</svg>
+
+<p><b>Ilustrasi gelombang longitudinal</b></p>
+
+</div>
+
+<p>
+Contoh: gelombang bunyi di udara
+dan gelombang longitudinal pada pegas.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>4. Besaran Gelombang</h2>
+
+<ul>
+<li><b>Amplitudo:</b> simpangan maksimum.</li>
+<li><b>Panjang gelombang (λ):</b> jarak antara dua titik sefase yang berdekatan.</li>
+<li><b>Frekuensi:</b> jumlah siklus gelombang setiap sekon.</li>
+<li><b>Periode:</b> waktu untuk satu siklus gelombang.</li>
+<li><b>Cepat rambat:</b> jarak yang ditempuh gelombang setiap satuan waktu.</li>
+</ul>
+
+<div class="formula">
+v = λ × f
+</div>
+
+<div class="formula">
+v = λ / T
+</div>
+
+<p>Keterangan:</p>
+
+<ul>
+<li>v = cepat rambat gelombang (m/s)</li>
+<li>λ = panjang gelombang (m)</li>
+<li>f = frekuensi (Hz)</li>
+<li>T = periode (s)</li>
+</ul>
+
+<div class="example">
+
+<h3>🧮 Contoh Soal</h3>
+
+<p>
+Gelombang memiliki panjang gelombang
+4 meter dan frekuensi 5 Hz.
+Berapakah cepat rambatnya?
+</p>
+
+<p>
+v = λ × f<br>
+v = 4 × 5<br>
+<b>v = 20 m/s</b>
+</p>
+
+</div>
+
+<div class="fact">
+
+<h3>💡 Tahukah Kamu?</h3>
+
+<p>
+Pada medium dengan cepat rambat tetap,
+semakin besar frekuensi gelombang,
+semakin pendek panjang gelombangnya.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- MATERI BUNYI -->
+
+<section id="bunyi" class="materi" hidden>
+
+<div class="card">
+
+<h2>5. Pengertian Bunyi</h2>
+
+<p>
+Bunyi merupakan gelombang mekanik
+yang dihasilkan oleh benda bergetar.
+Di udara, bunyi merambat sebagai
+gelombang longitudinal.
+</p>
+
+<div class="illustration">
+
+<svg viewBox="0 0 340 150"
+role="img" aria-label="Perambatan bunyi dari pengeras suara">
+
+<rect x="20" y="55" width="35"
+height="40" rx="4" fill="#475569"/>
+
+<path d="M55 55 L95 30 V120 L55 95 Z"
+fill="#087f73"/>
+
+<g fill="none" stroke="#2563eb"
+stroke-width="3">
+<path d="M110 50 Q150 75 110 100"/>
+<path d="M140 30 Q200 75 140 120"/>
+<path d="M175 15 Q250 75 175 135"/>
+</g>
+
+<text x="245" y="85" font-size="45">👂</text>
+
+</svg>
+
+<p><b>Bunyi merambat melalui udara</b></p>
+
+</div>
+
+<h3>Syarat Bunyi Dapat Didengar</h3>
+
+<ul>
+<li>Terdapat sumber bunyi yang bergetar.</li>
+<li>Terdapat medium perambatan.</li>
+<li>Terdapat penerima bunyi yang sesuai.</li>
+</ul>
+
+<p>
+Bunyi tidak dapat merambat melalui
+ruang hampa karena tidak terdapat
+medium untuk meneruskan getaran.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>6. Jenis Bunyi Berdasarkan Frekuensi</h2>
+
+<table>
+
+<tr>
+<th>Jenis</th>
+<th>Frekuensi</th>
+<th>Contoh</th>
+</tr>
+
+<tr>
+<td>Infrasonik</td>
+<td>Di bawah 20 Hz</td>
+<td>Komunikasi gajah</td>
+</tr>
+
+<tr>
+<td>Audiosonik</td>
+<td>20–20.000 Hz</td>
+<td>Pendengaran manusia secara umum</td>
+</tr>
+
+<tr>
+<td>Ultrasonik</td>
+<td>Di atas 20.000 Hz</td>
+<td>Ekolokasi kelelawar dan USG</td>
+</tr>
+
+</table>
+
+<h3>Karakteristik Bunyi</h3>
+
+<p>
+<b>Tinggi rendah nada:</b> dipengaruhi
+oleh frekuensi. Semakin tinggi
+frekuensi, semakin tinggi nadanya.
+</p>
+
+<p>
+<b>Kuat lemah bunyi:</b> berkaitan
+dengan amplitudo dan intensitas
+gelombang bunyi.
+</p>
+
+<p>
+<b>Warna bunyi:</b> karakteristik
+yang membedakan bunyi dari sumber
+yang berbeda meskipun nadanya sama.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>7. Cepat Rambat Bunyi</h2>
+
+<p>
+Cepat rambat bunyi dipengaruhi oleh
+sifat medium dan suhu. Pada udara
+bersuhu sekitar 20°C, cepat rambat
+bunyi sekitar 343 m/s.
+</p>
+
+<div class="formula">v = s / t</div>
+
+<h2>8. Pemantulan Bunyi</h2>
+
+<p>
+Pemantulan bunyi terjadi ketika
+gelombang bunyi mengenai suatu
+penghalang dan dipantulkan kembali.
+</p>
+
+<details open>
+<summary>Gema</summary>
+<p>
+Bunyi pantul yang terdengar setelah
+bunyi asli selesai.
+</p>
+</details>
+
+<details>
+<summary>Gaung</summary>
+<p>
+Bunyi pantul yang datang hampir
+bersamaan dengan bunyi asli sehingga
+mengurangi kejelasan bunyi.
+</p>
+</details>
+
+<h3>Teknologi Sonar</h3>
+
+<p>
+Sonar memanfaatkan perambatan dan
+pemantulan gelombang bunyi untuk
+mengukur kedalaman atau mendeteksi
+objek di bawah air.
+</p>
+
+<div class="formula">
+s = (v × t) / 2
+</div>
+
+<p>
+Waktu dibagi dua karena bunyi menempuh
+perjalanan menuju objek dan kembali
+ke penerima.
+</p>
+
+<div class="example">
+
+<h3>🧮 Contoh Soal Sonar</h3>
+
+<p>
+Kapal memancarkan bunyi dengan cepat
+rambat 1.500 m/s. Bunyi pantul diterima
+setelah 0,4 sekon. Berapa kedalaman
+laut jika pantulan berasal dari dasar
+tepat di bawah kapal?
+</p>
+
+<p>
+s = (1.500 × 0,4) / 2<br>
+<b>s = 300 meter</b>
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>9. Resonansi Bunyi</h2>
+
+<p>
+Resonansi adalah peristiwa meningkatnya
+amplitudo getaran ketika suatu benda
+mendapat pengaruh getaran dengan
+frekuensi yang mendekati frekuensi
+alaminya.
+</p>
+
+<p>
+Contohnya adalah resonansi udara pada
+alat musik tiup dan resonansi pada
+badan gitar yang membantu memperkuat
+bunyi.
+</p>
+
+<h2>10. Penerapan dalam Kehidupan</h2>
+
+<ul>
+<li>USG untuk pencitraan medis.</li>
+<li>Sonar untuk mendeteksi objek di air.</li>
+<li>Alat musik untuk menghasilkan bunyi.</li>
+<li>Seismograf untuk merekam gelombang seismik.</li>
+<li>Bahan akustik untuk mengurangi gaung.</li>
+</ul>
+
+</div>
+
+</section>
+
+<!-- LATIHAN INTERAKTIF -->
+
+<div class="card">
+
+<h2>🧠 Cek Pemahamanmu!</h2>
+
+<p>
+Sebuah benda melakukan 40 getaran
+dalam waktu 8 sekon. Berapa frekuensinya?
+</p>
+
+<input type="number" id="answer"
+placeholder="Masukkan jawaban dalam Hz"
+aria-label="Jawaban frekuensi">
+
+<button onclick="checkAnswer()">
+Periksa Jawaban
+</button>
+
+<p id="result" aria-live="polite"></p>
+
+</div>
+
+<div class="card">
+
+<h2>📝 Rangkuman</h2>
+
+<ul>
+<li>Getaran adalah gerak bolak-balik melalui titik keseimbangan.</li>
+<li>Frekuensi dan periode saling berbanding terbalik.</li>
+<li>Gelombang membawa energi.</li>
+<li>Gelombang transversal dan longitudinal dibedakan berdasarkan arah getarnya.</li>
+<li>Bunyi membutuhkan medium untuk merambat.</li>
+<li>Pemantulan bunyi dimanfaatkan dalam teknologi sonar.</li>
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>📖 Referensi Pembelajaran</h2>
+
+<p>
+OpenStax. (2022).
+<i>College Physics 2e.</i>
+Rice University.
+</p>
+
+<p>
+<a href="https://openstax.org/details/books/college-physics-2e"
+target="_blank" rel="noopener">
+Buka referensi OpenStax
+</a>
+</p>
+
+<p>
+Sumber pendukung: Portal Buku
+Kementerian Pendidikan.
+</p>
+
+<p>
+<a href="https://buku.kemdikbud.go.id/"
+target="_blank" rel="noopener">
+Buka portal buku pendidikan
+</a>
+</p>
+
+<p>
+Materi disusun dan disederhanakan
+sesuai tingkat pembelajaran SMP.
+</p>
+
+<a href="referensi.html">
+Lihat daftar pustaka lengkap →
+</a>
+
+</div>
+
+<button class="next" onclick="finishMaterial()">
+🎮 Selesai Membaca — Lanjut ke Game Edukasi
+</button>
+
+</main>
+
+<footer>
+Science Quest 2.0 © 2026<br>
+Learn, Explore & Discover
+</footer>
+
+<script>
+
+function openTab(id,button){
+
+document.querySelectorAll(".materi")
+.forEach(section=>{
+section.hidden=true;
+});
+
+document.querySelectorAll(".tabs button")
+.forEach(btn=>{
+btn.setAttribute("aria-pressed","false");
+});
+
+document.getElementById(id).hidden=false;
+button.setAttribute("aria-pressed","true");
+
+}
+
+function checkAnswer(){
+
+const input=document.getElementById("answer");
+const result=document.getElementById("result");
+
+if(input.value.trim()===""){
+result.textContent="Masukkan jawaban terlebih dahulu.";
+return;
+}
+
+if(Number(input.value)===5){
+
+result.style.color="#087f73";
+
+result.textContent=
+"🎉 Benar! f = 40 / 8 = 5 Hz.";
+
+}else{
+
+result.style.color="#dc2626";
+
+result.textContent=
+"Belum tepat. Gunakan rumus f = n / t.";
+
+}
+
+}
+
+function finishMaterial(){
+
+try{
+
+localStorage.setItem(
+"scienceQuestMateri","selesai"
+);
+
+}catch(error){
+
+console.warn("Progres belum tersimpan.");
+
+}
+
+window.location.href="game.html";
+
+}
+
+</script>
+
+</body>
+</html>
