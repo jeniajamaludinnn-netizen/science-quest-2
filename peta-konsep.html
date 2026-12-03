@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peta Konsep - Science Quest</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #eff6ff;
+  color: #1e3a5f;
+}
+
+header {
+  background: linear-gradient(135deg, #1d4ed8, #38bdf8);
+  color: white;
+  padding: 30px;
+  border-radius: 0 0 30px 30px;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+.intro {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  margin-bottom: 25px;
+  line-height: 1.7;
+}
+
+.root {
+  background: #1d4ed8;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  border-radius: 20px;
+  max-width: 450px;
+  margin: auto;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.line {
+  height: 35px;
+  width: 3px;
+  background: #93c5fd;
+  margin: auto;
+}
+
+.branches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.branch {
+  padding: 18px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.green {
+  background: #dcfce7;
+}
+
+.blue {
+  background: #dbeafe;
+}
+
+.purple {
+  background: #ede9fe;
+}
+
+.icon {
+  font-size: 40px;
+}
+
+.node {
+  width: 100%;
+  background: white;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  padding: 14px 8px;
+  margin: 6px 0;
+  color: #1e3a5f;
+  font: inherit;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.node:hover {
+  background: #bfdbfe;
+  transform: translateY(-2px);
+}
+
+.node:focus-visible {
+  outline: 3px solid #2563eb;
+}
+
+#detail {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  margin-top: 25px;
+  border-left: 5px solid #2563eb;
+  line-height: 1.8;
+}
+
+.formula {
+  background: #eff6ff;
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 20px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.next {
+  display: block;
+  width: 100%;
+  border: none;
+  background: #087f73;
+  color: white;
+  padding: 18px;
+  margin-top: 25px;
+  border-radius: 15px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+@media (max-width: 650px) {
+  .branches {
+    grid-template-columns: 1fr;
+  }
+
+  .root {
+    font-size: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="student.html">← Dashboard Siswa</a>
+  <h1>🧩 Peta Konsep Interaktif</h1>
+  <p>Jelajahi hubungan antarkonsep sains!</p>
+</header>
+
+<main class="container">
+
+<div class="intro">
+  <h2>🗺️ Peta Petualangan Sains</h2>
+  <p>
+    Getaran, gelombang, dan bunyi merupakan
+    konsep yang saling berkaitan.
+    Klik setiap kotak untuk mengetahui
+    pengertian, rumus, dan contoh penerapannya.
+  </p>
+</div>
+
+<div class="root">
+  GETARAN, GELOMBANG, DAN BUNYI
+</div>
+
+<div class="line"></div>
+
+<div class="branches">
+
+  <div class="branch green">
+    <div class="icon">⏱️</div>
+    <h2>Getaran</h2>
+
+    <button class="node" onclick="showDetail('getaran')">
+      Pengertian Getaran
+    </button>
+
+    <button class="node" onclick="showDetail('amplitudo')">
+      Amplitudo
+    </button>
+
+    <button class="node" onclick="showDetail('frekuensi')">
+      Frekuensi
+    </button>
+
+    <button class="node" onclick="showDetail('periode')">
+      Periode
+    </button>
+  </div>
+
+  <div class="branch blue">
+    <div class="icon">🌊</div>
+    <h2>Gelombang</h2>
+
+    <button class="node" onclick="showDetail('gelombang')">
+      Pengertian Gelombang
+    </button>
+
+    <button class="node" onclick="showDetail('transversal')">
+      Gelombang Transversal
+    </button>
+
+    <button class="node" onclick="showDetail('longitudinal')">
+      Gelombang Longitudinal
+    </button>
+
+    <button class="node" onclick="showDetail('cepat')">
+      Cepat Rambat Gelombang
+    </button>
+  </div>
+
+  <div class="branch purple">
+    <div class="icon">🔊</div>
+    <h2>Bunyi</h2>
+
+    <button class="node" onclick="showDetail('bunyi')">
+      Pengertian Bunyi
+    </button>
+
+    <button class="node" onclick="showDetail('jenis')">
+      Jenis Frekuensi Bunyi
+    </button>
+
+    <button class="node" onclick="showDetail('pemantulan')">
+      Pemantulan Bunyi
+    </button>
+
+    <button class="node" onclick="showDetail('resonansi')">
+      Resonansi Bunyi
+    </button>
+  </div>
+
+</div>
+
+<div id="detail" aria-live="polite">
+  <h2 id="detailTitle">👆 Pilih Salah Satu Konsep</h2>
+  <p id="detailText">
+    Klik kotak pada peta konsep untuk
+    menampilkan penjelasan.
+  </p>
+  <div class="formula" id="detailFormula" hidden></div>
+  <p id="detailExample"></p>
+</div>
+
+<button class="next" onclick="nextPage()">
+  Lanjut ke Materi Pembelajaran →
+</button>
+
+</main>
+
+<footer>
+  Science Quest 2.0 © 2026
+  <br>
+  Learn, Explore & Discover
+</footer>
+
+<script>
+
+const concepts = {
+
+getaran: {
+  title: "⏱️ Pengertian Getaran",
+  text: "Getaran adalah gerak bolak-balik secara teratur melalui titik keseimbangan.",
+  formula: "",
+  example: "Contoh: ayunan, bandul, dan senar gitar."
+},
+
+amplitudo: {
+  title: "📏 Amplitudo",
+  text: "Amplitudo adalah simpangan maksimum suatu benda dari titik keseimbangannya.",
+  formula: "A = simpangan maksimum",
+  example: "Contoh: jarak terjauh bandul dari posisi keseimbangan."
+},
+
+frekuensi: {
+  title: "🔄 Frekuensi",
+  text: "Frekuensi adalah jumlah getaran yang terjadi setiap satu sekon. Satuannya adalah Hertz (Hz).",
+  formula: "f = n / t",
+  example: "Contoh: 20 getaran dalam 5 sekon menghasilkan frekuensi 4 Hz."
+},
+
+periode: {
+  title: "⏳ Periode",
+  text: "Periode adalah waktu yang diperlukan untuk melakukan satu getaran penuh.",
+  formula: "T = t / n = 1 / f",
+  example: "Contoh: frekuensi 2 Hz menghasilkan periode 0,5 sekon."
+},
+
+gelombang: {
+  title: "🌊 Pengertian Gelombang",
+  text: "Gelombang adalah rambatan gangguan atau getaran yang membawa energi tanpa perpindahan materi secara keseluruhan.",
+  formula: "",
+  example: "Contoh: gelombang air, gelombang tali, dan gelombang bunyi."
+},
+
+transversal: {
+  title: "〰️ Gelombang Transversal",
+  text: "Gelombang yang arah getarnya tegak lurus terhadap arah rambatnya.",
+  formula: "",
+  example: "Contoh: gelombang pada tali dan gelombang cahaya."
+},
+
+longitudinal: {
+  title: "➿ Gelombang Longitudinal",
+  text: "Gelombang yang arah getarnya sejajar dengan arah rambatnya, membentuk rapatan dan renggangan.",
+  formula: "",
+  example: "Contoh: gelombang bunyi di udara dan gelombang longitudinal pada pegas."
+},
+
+cepat: {
+  title: "🚀 Cepat Rambat Gelombang",
+  text: "Cepat rambat gelombang merupakan jarak yang ditempuh gelombang setiap satuan waktu.",
+  formula: "v = λ × f",
+  example: "Contoh: panjang gelombang 2 m dan frekuensi 3 Hz menghasilkan cepat rambat 6 m/s."
+},
+
+bunyi: {
+  title: "🔊 Pengertian Bunyi",
+  text: "Bunyi adalah gelombang mekanik yang dihasilkan oleh benda bergetar dan memerlukan medium untuk merambat.",
+  formula: "",
+  example: "Contoh: suara manusia, gitar, dan bel sekolah."
+},
+
+jenis: {
+  title: "🎵 Jenis Frekuensi Bunyi",
+  text: "Infrasonik berada di bawah 20 Hz, audiosonik sekitar 20–20.000 Hz, dan ultrasonik di atas 20.000 Hz.",
+  formula: "",
+  example: "Contoh: kelelawar menggunakan gelombang ultrasonik untuk ekolokasi."
+},
+
+pemantulan: {
+  title: "🏔️ Pemantulan Bunyi",
+  text: "Pemantulan bunyi terjadi ketika gelombang bunyi mengenai penghalang dan dipantulkan kembali.",
+  formula: "s = (v × t) / 2",
+  example: "Contoh: gema dan teknologi sonar. Rumus tersebut digunakan untuk menghitung jarak berdasarkan waktu tempuh bunyi pergi-pulang."
+},
+
+resonansi: {
+  title: "🎸 Resonansi Bunyi",
+  text: "Resonansi terjadi ketika suatu benda ikut bergetar karena mendapat pengaruh getaran dengan frekuensi yang mendekati frekuensi alaminya.",
+  formula: "",
+  example: "Contoh: penguatan bunyi oleh kotak resonansi gitar."
+}
+
+};
+
+function showDetail(key) {
+
+  const data = concepts[key];
+
+  document.getElementById("detailTitle")
+    .textContent = data.title;
+
+  document.getElementById("detailText")
+    .textContent = data.text;
+
+  document.getElementById("detailExample")
+    .textContent = data.example;
+
+  const formula = document.getElementById("detailFormula");
+
+  formula.textContent = data.formula;
+  formula.hidden = !data.formula;
+
+  document.getElementById("detail")
+    .scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
+
+}
+
+function nextPage() {
+
+  try {
+    localStorage.setItem(
+      "scienceQuestPetaKonsep",
+      "selesai"
+    );
+  } catch (error) {
+    console.warn("Progres lokal tidak tersimpan.");
+  }
+
+  window.location.href = "materi.html";
+
+}
+
+</script>
+
+</body>
+</html>
