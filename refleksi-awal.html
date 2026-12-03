@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refleksi Awal - Science Quest</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f4f0ff;
+  color: #312e51;
+}
+
+header {
+  background: linear-gradient(135deg, #6d28d9, #a78bfa);
+  color: white;
+  padding: 30px;
+  border-radius: 0 0 30px 30px;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 800px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 5px 20px #0000000d;
+}
+
+label {
+  display: block;
+  margin: 12px 0;
+  line-height: 1.6;
+}
+
+textarea, select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #c4b5fd;
+  border-radius: 12px;
+  font: inherit;
+  margin-top: 10px;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 15px;
+  background: #7c3aed;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#feedback {
+  background: #dcfce7;
+  color: #166534;
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+
+.next {
+  display: block;
+  background: #087f73;
+  color: white;
+  padding: 15px;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="student.html">← Dashboard Siswa</a>
+  <h1>💭 Refleksi Awal</h1>
+  <p>Mari mengenali pengetahuan awalmu!</p>
+</header>
+
+<main class="container">
+
+<div class="card">
+  <h2>👋 Halo, Penjelajah Sains!</h2>
+  <p>
+    Sebelum memulai petualangan, jawablah
+    beberapa pertanyaan berikut sesuai
+    pemahamanmu. Tidak perlu takut salah.
+    Refleksi ini bukan ujian.
+  </p>
+</div>
+
+<form id="reflectionForm">
+
+<div class="card">
+  <h3>1. Bagaimana perasaanmu sebelum belajar?</h3>
+
+  <label>
+    <input type="radio" name="mood" value="Bersemangat" required>
+    😍 Sangat bersemangat
+  </label>
+
+  <label>
+    <input type="radio" name="mood" value="Penasaran">
+    😊 Penasaran
+  </label>
+
+  <label>
+    <input type="radio" name="mood" value="Biasa saja">
+    😐 Biasa saja
+  </label>
+
+  <label>
+    <input type="radio" name="mood" value="Bingung">
+    😕 Masih bingung
+  </label>
+</div>
+
+<div class="card">
+  <h3>2. Apa yang kamu ketahui tentang getaran?</h3>
+  <textarea id="q2" required
+  placeholder="Tuliskan pemahaman awalmu..."></textarea>
+</div>
+
+<div class="card">
+  <h3>3. Pernahkah kamu melihat ayunan bergerak bolak-balik? Menurutmu, mengapa hal itu terjadi?</h3>
+  <textarea id="q3" required
+  placeholder="Tuliskan pendapatmu..."></textarea>
+</div>
+
+<div class="card">
+  <h3>4. Bagaimana bunyi dapat sampai ke telinga kita?</h3>
+  <textarea id="q4" required
+  placeholder="Tuliskan jawabanmu..."></textarea>
+</div>
+
+<div class="card">
+  <h3>5. Seberapa yakin kamu memahami getaran dan gelombang?</h3>
+
+  <select id="q5" required>
+    <option value="">Pilih tingkat pemahaman</option>
+    <option>Belum memahami</option>
+    <option>Sedikit memahami</option>
+    <option>Cukup memahami</option>
+    <option>Sangat memahami</option>
+  </select>
+</div>
+
+<div class="card">
+  <h3>6. Apa yang ingin kamu ketahui setelah mengikuti pembelajaran ini?</h3>
+  <textarea id="q6" required
+  placeholder="Tuliskan harapan belajarmu..."></textarea>
+</div>
+
+<button type="submit">💾 Simpan Refleksi Awal</button>
+
+</form>
+
+<div id="feedback" hidden>
+  <h3>🎉 Refleksi awal berhasil disimpan!</h3>
+  <p>
+    Terima kasih sudah menjawab dengan jujur.
+    Sekarang kamu siap memulai petualangan sains!
+  </p>
+
+  <a class="next" href="tujuan.html">
+    Lanjut ke Tujuan Pembelajaran →
+  </a>
+</div>
+
+</main>
+
+<script>
+const form = document.getElementById("reflectionForm");
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const data = {
+    perasaan: document.querySelector(
+      'input[name="mood"]:checked'
+    ).value,
+    getaran: document.getElementById("q2").value,
+    ayunan: document.getElementById("q3").value,
+    bunyi: document.getElementById("q4").value,
+    pemahaman: document.getElementById("q5").value,
+    harapan: document.getElementById("q6").value,
+    waktu: new Date().toISOString()
+  };
+
+  try {
+    localStorage.setItem(
+      "scienceQuestRefleksiAwal",
+      JSON.stringify(data)
+    );
+
+    document.getElementById("feedback").hidden = false;
+
+    document.getElementById("feedback")
+      .scrollIntoView({behavior: "smooth"});
+  } catch (error) {
+    alert("Jawaban belum berhasil disimpan. Silakan coba lagi.");
+  }
+});
+</script>
+
+</body>
+</html>
