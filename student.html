@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Siswa - Science Quest</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f0f7f5;
+  color: #183e42;
+}
+
+header {
+  background: linear-gradient(135deg, #064e3b, #0d9488);
+  color: white;
+  padding: 35px 25px;
+  border-radius: 0 0 30px 30px;
+}
+
+header h1 {
+  margin: 12px 0;
+  font-size: 32px;
+}
+
+header p {
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px;
+}
+
+.progress-box {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 5px 20px #0000000d;
+}
+
+.progress-bar {
+  background: #dcece7;
+  height: 12px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: #10b981;
+  width: 0%;
+  height: 100%;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  display: block;
+  padding: 25px;
+  border-radius: 22px;
+  text-decoration: none;
+  color: #183e42;
+  box-shadow: 0 5px 15px #0000000d;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px #0002;
+}
+
+.card .icon {
+  font-size: 42px;
+}
+
+.card h3 {
+  margin: 12px 0;
+}
+
+.card p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.purple { background: #f0e5ff; }
+.yellow { background: #fff1c9; }
+.blue { background: #dcecff; }
+.green { background: #d8f5e4; }
+.orange { background: #ffe5d2; }
+.cyan { background: #d9f5fa; }
+.cream { background: #fff7db; }
+.pink { background: #ffe1ed; }
+.lavender { background: #e8e5ff; }
+.mint { background: #dceee7; }
+
+.back {
+  display: inline-block;
+  background: white;
+  color: #087f73;
+  padding: 10px 18px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+@media (max-width: 500px) {
+  .menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .card h3 {
+    font-size: 16px;
+  }
+
+  .container {
+    padding: 15px;
+  }
+
+  header h1 {
+    font-size: 26px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="back">
+    ← Beranda
+  </a>
+
+  <p>IPA KELAS VIII | FASE D</p>
+
+  <h1>🔬 Science Quest 2.0</h1>
+
+  <h2>Halo, Penjelajah Sains!</h2>
+
+  <p>
+    Selamat datang dalam petualangan sains.
+    Mari menjelajahi dunia getaran,
+    gelombang, dan bunyi!
+  </p>
+</header>
+
+<main class="container">
+
+  <div class="progress-box">
+    <h3>🚀 Progres Pembelajaran</h3>
+    <p>0% — Petualangan baru dimulai!</p>
+
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+    </div>
+  </div>
+
+  <h2>🗺️ Menu Pembelajaran</h2>
+
+  <div class="menu">
+
+    <a class="card purple" href="refleksi-awal.html">
+      <div class="icon">💭</div>
+      <h3>01. Refleksi Awal</h3>
+      <p>Kenali pengetahuan awal dan kesiapan belajarmu.</p>
+    </a>
+
+    <a class="card yellow" href="tujuan.html">
+      <div class="icon">🎯</div>
+      <h3>02. Tujuan Pembelajaran</h3>
+      <p>Ketahui kompetensi yang akan kamu capai.</p>
+    </a>
+
+    <a class="card blue" href="peta-konsep.html">
+      <div class="icon">🧩</div>
+      <h3>03. Peta Konsep</h3>
+      <p>Jelajahi hubungan getaran, gelombang, dan bunyi.</p>
+    </a>
+
+    <a class="card green" href="materi.html">
+      <div class="icon">📚</div>
+      <h3>04. Materi Pembelajaran</h3>
+      <p>Pelajari teori, rumus, ilustrasi, dan contoh soal.</p>
+    </a>
+
+    <a class="card orange" href="game.html">
+      <div class="icon">🎮</div>
+      <h3>05. Game Edukasi</h3>
+      <p>Selesaikan misi dan kumpulkan penghargaan.</p>
+    </a>
+
+    <a class="card cyan" href="simulasi.html">
+      <div class="icon">🔬</div>
+      <h3>06. Laboratorium Virtual</h3>
+      <p>Lakukan eksperimen sains secara interaktif.</p>
+    </a>
+
+    <a class="card cream" href="lkpd.html">
+      <div class="icon">📋</div>
+      <h3>07. LKPD Interaktif</h3>
+      <p>Amati, catat data, analisis, dan tarik kesimpulan.</p>
+    </a>
+
+    <a class="card pink" href="evaluasi.html">
+      <div class="icon">📝</div>
+      <h3>08. Evaluasi</h3>
+      <p>Uji pemahamanmu melalui berbagai soal.</p>
+    </a>
+
+    <a class="card lavender" href="refleksi-akhir.html">
+      <div class="icon">💡</div>
+      <h3>09. Refleksi Akhir</h3>
+      <p>Ceritakan pengalaman dan pemahaman belajarmu.</p>
+    </a>
+
+    <a class="card mint" href="referensi.html">
+      <div class="icon">📖</div>
+      <h3>10. Daftar Pustaka</h3>
+      <p>Temukan sumber dan referensi pembelajaran.</p>
+    </a>
+
+  </div>
+</main>
+
+<footer>
+  Science Quest 2.0 © 2026<br>
+  Learn, Explore & Discover
+</footer>
+
+</body>
+</html>
