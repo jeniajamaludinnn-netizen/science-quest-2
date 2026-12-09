@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science Quest - Refleksi Akhir</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#fdf2f8;
+color:#831843;
+}
+header{
+background:linear-gradient(135deg,#be185d,#9333ea);
+color:white;
+padding:28px;
+text-align:center;
+}
+header a{
+display:block;
+text-align:left;
+color:white;
+text-decoration:none;
+}
+main{
+max-width:850px;
+margin:auto;
+padding:16px;
+}
+.card{
+background:white;
+border-radius:22px;
+padding:24px;
+margin:18px 0;
+box-shadow:0 5px 20px #00000012;
+}
+h2{color:#be185d}
+p,li{line-height:1.7}
+label{
+display:block;
+font-weight:bold;
+margin:15px 0 8px;
+}
+input,textarea,select{
+width:100%;
+padding:14px;
+border:1px solid #f9a8d4;
+border-radius:12px;
+font:inherit;
+background:white;
+color:#831843;
+}
+textarea{
+min-height:110px;
+resize:vertical;
+}
+button,.btn{
+border:none;
+border-radius:12px;
+padding:14px 18px;
+background:#db2777;
+color:white;
+font-weight:bold;
+font-size:15px;
+cursor:pointer;
+text-decoration:none;
+display:inline-block;
+margin:6px 0;
+}
+button:hover{
+background:#be185d;
+}
+.emoji-group{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:8px;
+margin:20px 0;
+}
+.emoji{
+background:#fdf2f8;
+border:2px solid transparent;
+font-size:32px;
+padding:12px 3px;
+}
+.emoji.selected{
+background:#fce7f3;
+border-color:#db2777;
+transform:scale(1.06);
+}
+.stars{
+display:flex;
+justify-content:center;
+gap:8px;
+margin:18px 0;
+}
+.star{
+background:transparent;
+color:#cbd5e1;
+font-size:38px;
+padding:3px;
+}
+.star:hover{
+background:transparent;
+}
+.star.selected{
+color:#eab308;
+}
+.center{text-align:center}
+.info{
+background:#fce7f3;
+border-left:5px solid #db2777;
+padding:16px;
+border-radius:12px;
+}
+.progress{
+height:12px;
+background:#fce7f3;
+border-radius:20px;
+overflow:hidden;
+}
+#progressBar{
+height:100%;
+width:0%;
+background:#db2777;
+transition:width .3s;
+}
+.secondary{
+background:#64748b;
+}
+.hidden{
+display:none!important;
+}
+#message{
+padding:15px;
+border-radius:12px;
+background:#fce7f3;
+margin-top:15px;
+}
+.result{
+text-align:center;
+background:linear-gradient(135deg,#fce7f3,#ede9fe);
+padding:25px;
+border-radius:20px;
+}
+.medal{
+font-size:80px;
+animation:float 2s infinite ease-in-out;
+}
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+}
+footer{
+text-align:center;
+padding:25px;
+color:#64748b;
+}
+@media(max-width:600px){
+.card{padding:16px}
+h1{font-size:25px}
+.emoji{font-size:26px}
+.star{font-size:32px}
+}
+@media(prefers-reduced-motion:reduce){
+.medal{animation:none}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="student.html">
+← Kembali ke Dashboard
+</a>
+
+<h1>🌟 My Learning Journey</h1>
+<p>Refleksi Akhir Pembelajaran</p>
+<p>Science Quest 2.0</p>
+</header>
+
+<main>
+
+<form id="reflectionForm">
+
+<section class="card">
+
+<h2>👩‍🔬 Identitas Penjelajah</h2>
+
+<label for="nama">Nama Lengkap</label>
+<input id="nama" required
+placeholder="Nama siswa">
+
+<label for="kelas">Kelas</label>
+<input id="kelas" required
+placeholder="Contoh: VIII A">
+
+<h3>Progres Refleksi</h3>
+
+<div class="progress">
+<div id="progressBar"></div>
+</div>
+
+<p id="progressText">0% selesai</p>
+
+</section>
+
+<section class="card">
+
+<h2>💗 Bagaimana Perasaanmu?</h2>
+
+<p>
+Pilih emoji yang menggambarkan
+perasaanmu setelah mengikuti
+pembelajaran Science Quest.
+</p>
+
+<div class="emoji-group">
+
+<button type="button" class="emoji"
+data-mood="Sangat sedih"
+aria-label="Sangat sedih">😢</button>
+
+<button type="button" class="emoji"
+data-mood="Kurang senang"
+aria-label="Kurang senang">😕</button>
+
+<button type="button" class="emoji"
+data-mood="Biasa saja"
+aria-label="Biasa saja">😐</button>
+
+<button type="button" class="emoji"
+data-mood="Senang"
+aria-label="Senang">😊</button>
+
+<button type="button" class="emoji"
+data-mood="Sangat senang"
+aria-label="Sangat senang">🤩</button>
+
+</div>
+
+<p class="center" id="moodText">
+Belum memilih perasaan
+</p>
+
+<label for="alasan">
+Mengapa kamu merasa demikian?
+</label>
+
+<textarea id="alasan" required
+placeholder="Ceritakan perasaanmu...">
+</textarea>
+
+</section>
+
+<section class="card">
+
+<h2>🧠 Pemahaman Belajarku</h2>
+
+<label for="sebelum">
+Bagaimana pemahamanmu sebelum belajar?
+</label>
+
+<select id="sebelum" required>
+<option value="">Pilih jawaban</option>
+<option value="1">Belum memahami</option>
+<option value="2">Kurang memahami</option>
+<option value="3">Cukup memahami</option>
+<option value="4">Memahami</option>
+<option value="5">Sangat memahami</option>
+</select>
+
+<p>
+<strong>
+Bagaimana pemahamanmu setelah belajar?
+</strong>
+</p>
+
+<div class="stars">
+
+<button type="button" class="star"
+data-rating="1" aria-label="1 bintang">★</button>
+
+<button type="button" class="star"
+data-rating="2" aria-label="2 bintang">★</button>
+
+<button type="button" class="star"
+data-rating="3" aria-label="3 bintang">★</button>
+
+<button type="button" class="star"
+data-rating="4" aria-label="4 bintang">★</button>
+
+<button type="button" class="star"
+data-rating="5" aria-label="5 bintang">★</button>
+
+</div>
+
+<p class="center" id="ratingText">
+Belum memberikan penilaian
+</p>
+
+<label for="getaran">
+Pemahaman materi getaran
+</label>
+
+<select id="getaran" required>
+<option value="">Pilih jawaban</option>
+<option>Sangat memahami</option>
+<option>Memahami</option>
+<option>Cukup memahami</option>
+<option>Belum memahami</option>
+</select>
+
+<label for="gelombang">
+Pemahaman materi gelombang
+</label>
+
+<select id="gelombang" required>
+<option value="">Pilih jawaban</option>
+<option>Sangat memahami</option>
+<option>Memahami</option>
+<option>Cukup memahami</option>
+<option>Belum memahami</option>
+</select>
+
+<label for="bunyi">
+Pemahaman materi bunyi
+</label>
+
+<select id="bunyi" required>
+<option value="">Pilih jawaban</option>
+<option>Sangat memahami</option>
+<option>Memahami</option>
+<option>Cukup memahami</option>
+<option>Belum memahami</option>
+</select>
+
+</section>
+
+<section class="card">
+
+<h2>🎮 Pengalaman Petualanganku</h2>
+
+<label for="favorit">
+Aktivitas yang paling kamu sukai
+</label>
+
+<select id="favorit" required>
+<option value="">Pilih aktivitas</option>
+<option>Peta Konsep</option>
+<option>Materi Pembelajaran</option>
+<option>Game Edukasi</option>
+<option>Lab Virtual</option>
+<option>LKPD Interaktif</option>
+<option>Evaluasi</option>
+</select>
+
+<label for="alasanFavorit">
+Mengapa kamu menyukai aktivitas tersebut?
+</label>
+
+<textarea id="alasanFavorit" required>
+</textarea>
+
+<label for="pengetahuan">
+Apa pengetahuan baru yang kamu peroleh
+setelah mengikuti pembelajaran ini?
+</label>
+
+<textarea id="pengetahuan" required
+placeholder="Hari ini saya mempelajari...">
+</textarea>
+
+<label for="kesulitan">
+Apa kesulitan yang kamu alami selama
+mengikuti pembelajaran?
+</label>
+
+<textarea id="kesulitan" required
+placeholder="Tuliskan kesulitanmu, atau tulis tidak ada.">
+</textarea>
+
+<label for="penerapan">
+Bagaimana kamu dapat menerapkan konsep
+getaran, gelombang dan bunyi dalam
+kehidupan sehari-hari?
+</label>
+
+<textarea id="penerapan" required>
+</textarea>
+
+<label for="rencana">
+Apa yang ingin kamu pelajari atau
+tingkatkan selanjutnya?
+</label>
+
+<textarea id="rencana" required>
+</textarea>
+
+</section>
+
+<section class="card">
+
+<h2>💌 Pesan untuk Science Quest</h2>
+
+<div class="info">
+Pendapatmu sangat berharga untuk
+membantu meningkatkan kualitas
+media pembelajaran ini.
+</div>
+
+<label for="saran">
+Kritik dan Saran (opsional)
+</label>
+
+<textarea id="saran"
+placeholder="Tuliskan pesan dan saranmu...">
+</textarea>
+
+<button type="button"
+class="secondary" id="saveBtn">
+💾 Simpan Sementara
+</button>
+
+<button type="submit">
+🌟 Selesaikan Refleksi
+</button>
+
+<div id="message" class="hidden"
+role="status"></div>
+
+</section>
+
+</form>
+
+<section class="card hidden" id="success">
+
+<div class="result">
+
+<div class="medal">🏅</div>
+
+<h1>Congratulations, Explorer!</h1>
+
+<h2 id="studentName"></h2>
+
+<p>
+Selamat! Kamu telah menyelesaikan
+Refleksi Akhir Science Quest 2.0.
+</p>
+
+<p>
+Teruslah belajar, bereksperimen,
+dan menemukan hal-hal baru!
+</p>
+
+<div class="info">
+
+<h3>📊 Ringkasan Pembelajaran</h3>
+
+<p id="beforeResult"></p>
+
+<p id="afterResult"></p>
+
+<p id="evaluationResult"></p>
+
+<p id="favoriteResult"></p>
+
+</div>
+
+<p>
+<strong>Keep Exploring, Young Scientist!</strong>
+</p>
+
+<a href="student.html" class="btn">
+🏠 Kembali ke Dashboard
+</a>
+
+<a href="referensi.html" class="btn">
+📚 Daftar Pustaka
+</a>
+
+<button type="button"
+class="secondary" id="editBtn">
+Edit Refleksi
+</button>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+Science Quest 2.0 © 2026
+<br>
+Learn • Explore • Discover
+</footer>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const KEY = "scienceQuestRefleksiAkhirData";
+
+const fields = [
+"nama","kelas","alasan","sebelum",
+"getaran","gelombang","bunyi",
+"favorit","alasanFavorit",
+"pengetahuan","kesulitan",
+"penerapan","rencana","saran"
+];
+
+const required = fields.filter(
+id => id !== "saran"
+);
+
+const levels = [
+"",
+"Belum memahami",
+"Kurang memahami",
+"Cukup memahami",
+"Memahami",
+"Sangat memahami"
+];
+
+let mood = "";
+let rating = 0;
+
+function readStorage(key){
+try{
+return JSON.parse(localStorage.getItem(key));
+}catch(error){
+return null;
+}
+}
+
+function notify(text){
+$("message").textContent=text;
+$("message").classList.remove("hidden");
+}
+
+function updateProgress(){
+
+let filled=required.filter(
+id=>$(id).value.trim()!==""
+).length;
+
+if(mood)filled++;
+if(rating)filled++;
+
+const progress=Math.round(
+filled/(required.length+2)*100
+);
+
+$("progressBar").style.width=progress+"%";
+
+$("progressText").textContent=
+progress+"% kolom terisi";
+
+}
+
+function updateMood(){
+
+document.querySelectorAll(".emoji")
+.forEach(button=>{
+
+const selected=button.dataset.mood===mood;
+
+button.classList.toggle(
+"selected",selected
+);
+
+button.setAttribute(
+"aria-pressed",String(selected)
+);
+
+});
+
+$("moodText").textContent=
+mood||"Belum memilih perasaan";
+
+updateProgress();
+
+}
+
+function updateRating(){
+
+document.querySelectorAll(".star")
+.forEach(button=>{
+
+const selected=
+Number(button.dataset.rating)<=rating;
+
+button.classList.toggle(
+"selected",selected
+);
+
+button.setAttribute(
+"aria-pressed",String(selected)
+);
+
+});
+
+$("ratingText").textContent=
+rating
+?rating+"/5 — "+levels[rating]
+:"Belum memberikan penilaian";
+
+updateProgress();
+
+}
+
+document.querySelectorAll(".emoji")
+.forEach(button=>{
+
+button.onclick=()=>{
+
+mood=button.dataset.mood;
+
+updateMood();
+
+};
+
+});
+
+document.querySelectorAll(".star")
+.forEach(button=>{
+
+button.onclick=()=>{
+
+rating=Number(button.dataset.rating);
+
+updateRating();
+
+};
+
+});
+
+fields.forEach(id=>{
+
+$(id).addEventListener(
+"input",updateProgress
+);
+
+});
+
+function collectData(completed){
+
+const answers={};
+
+fields.forEach(id=>{
+
+answers[id]=$(id).value.trim();
+
+});
+
+return {
+answers,
+mood,
+rating,
+completed,
+updatedAt:new Date().toISOString()
+};
+
+}
+
+function saveData(completed){
+
+const data=collectData(completed);
+
+try{
+
+localStorage.setItem(
+KEY,JSON.stringify(data)
+);
+
+if(completed){
+
+localStorage.setItem(
+"scienceQuestRefleksiAkhir","selesai"
+);
+
+}else{
+
+localStorage.removeItem(
+"scienceQuestRefleksiAkhir"
+);
+
+}
+
+return data;
+
+}catch(error){
+
+notify(
+"Penyimpanan browser tidak tersedia."
+);
+
+return null;
+
+}
+
+}
+
+$("saveBtn").onclick=()=>{
+
+if(saveData(false)){
+
+notify(
+"Refleksi sementara berhasil disimpan."
+);
+
+}
+
+};
+
+function showSuccess(data){
+
+$("reflectionForm").classList.add("hidden");
+
+$("success").classList.remove("hidden");
+
+$("studentName").textContent=
+data.answers.nama;
+
+$("beforeResult").textContent=
+"Pemahaman sebelum belajar: "+
+levels[Number(data.answers.sebelum)];
+
+$("afterResult").textContent=
+"Pemahaman setelah belajar: "+
+levels[data.rating];
+
+$("favoriteResult").textContent=
+"Aktivitas favorit: "+data.answers.favorit;
+
+const evaluation=readStorage(
+"scienceQuestEvaluasiData"
+);
+
+const sameStudent=
+evaluation &&
+evaluation.student &&
+evaluation.student.nama===data.answers.nama &&
+evaluation.student.kelas===data.answers.kelas;
+
+$("evaluationResult").textContent=
+sameStudent
+?"Nilai evaluasi: "+evaluation.score
+:"Nilai evaluasi belum tersedia.";
+
+window.scrollTo(0,0);
+
+}
+
+$("reflectionForm").onsubmit=event=>{
+
+event.preventDefault();
+
+const empty=required.find(
+id=>$(id).value.trim()===""
+);
+
+if(empty){
+
+notify("Lengkapi semua kolom wajib.");
+
+$(empty).focus();
+
+return;
+
+}
+
+if(!mood){
+
+notify("Pilih emoji perasaan terlebih dahulu.");
+
+document.querySelector(".emoji").focus();
+
+return;
+
+}
+
+if(!rating){
+
+notify("Berikan penilaian pemahamanmu.");
+
+document.querySelector(".star").focus();
+
+return;
+
+}
+
+const data=saveData(true);
+
+if(data){
+
+showSuccess(data);
+
+}
+
+};
+
+$("editBtn").onclick=()=>{
+
+$("success").classList.add("hidden");
+
+$("reflectionForm").classList.remove("hidden");
+
+saveData(false);
+
+window.scrollTo(0,0);
+
+};
+
+const evaluation=readStorage(
+"scienceQuestEvaluasiData"
+);
+
+const lkpd=readStorage(
+"scienceQuestLKPDData"
+);
+
+if(evaluation && evaluation.student){
+
+$("nama").value=evaluation.student.nama||"";
+
+$("kelas").value=evaluation.student.kelas||"";
+
+}else if(lkpd && lkpd.answers){
+
+$("nama").value=lkpd.answers.nama||"";
+
+$("kelas").value=lkpd.answers.kelas||"";
+
+}
+
+const oldData=readStorage(KEY);
+
+if(oldData && oldData.answers){
+
+fields.forEach(id=>{
+
+$(id).value=oldData.answers[id]||"";
+
+});
+
+mood=oldData.mood||"";
+
+rating=Number(oldData.rating)||0;
+
+if(oldData.completed){
+
+showSuccess(oldData);
+
+}
+
+}
+
+updateMood();
+
+updateRating();
+
+updateProgress();
+
+</script>
+
+</body>
+</html>
