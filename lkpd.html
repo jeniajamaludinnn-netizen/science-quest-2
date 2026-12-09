@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science Quest - LKPD Interaktif</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f0fdfa;
+color:#134e4a;
+}
+header{
+background:linear-gradient(135deg,#0f766e,#0891b2);
+color:white;
+padding:25px;
+text-align:center;
+}
+header a{
+display:block;
+text-align:left;
+color:white;
+text-decoration:none;
+}
+main{
+max-width:900px;
+margin:auto;
+padding:16px;
+}
+.card{
+background:white;
+border-radius:20px;
+padding:22px;
+margin:20px 0;
+box-shadow:0 4px 18px #00000012;
+}
+h2{color:#0f766e}
+p,li{line-height:1.7}
+label{
+display:block;
+font-weight:bold;
+margin:15px 0 8px;
+}
+input,textarea{
+width:100%;
+padding:13px;
+border:1px solid #94a3b8;
+border-radius:10px;
+font:inherit;
+}
+textarea{
+min-height:100px;
+resize:vertical;
+}
+.info{
+background:#ccfbf1;
+border-left:5px solid #0d9488;
+padding:15px;
+border-radius:10px;
+}
+button,.btn{
+display:inline-block;
+border:none;
+background:#0d9488;
+color:white;
+padding:14px 18px;
+border-radius:12px;
+font-weight:bold;
+font-size:15px;
+text-decoration:none;
+cursor:pointer;
+margin:8px 0;
+}
+button:hover,.btn:hover{
+background:#0f766e;
+}
+.secondary{background:#64748b}
+.table-wrap{overflow-x:auto}
+table{
+border-collapse:collapse;
+width:100%;
+margin:15px 0;
+font-size:14px;
+}
+th,td{
+border:1px solid #cbd5e1;
+padding:10px;
+text-align:center;
+}
+th{
+background:#0f766e;
+color:white;
+}
+.progress{
+height:14px;
+background:#d1fae5;
+border-radius:20px;
+overflow:hidden;
+}
+#progressBar{
+height:100%;
+width:0%;
+background:#10b981;
+transition:width .3s;
+}
+#message{
+padding:14px;
+border-radius:10px;
+background:#ccfbf1;
+margin:15px 0;
+display:none;
+}
+#nextPage{display:none}
+footer{
+text-align:center;
+padding:25px;
+color:#64748b;
+}
+@media(max-width:600px){
+.card{padding:16px}
+h1{font-size:25px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<a href="student.html">
+← Kembali ke Dashboard
+</a>
+<h1>📋 Science Explorer Worksheet</h1>
+<p>Science Quest 2.0</p>
+<p>IPA Kelas VIII • Fase D</p>
+</header>
+
+<main>
+
+<section class="card">
+<h2>👩‍🔬 Identitas Penjelajah</h2>
+
+<label for="nama">Nama Lengkap</label>
+<input id="nama" placeholder="Nama siswa">
+
+<label for="kelas">Kelas</label>
+<input id="kelas" placeholder="Contoh: VIII A">
+
+<label for="kelompok">Kelompok (opsional)</label>
+<input id="kelompok" placeholder="Nomor kelompok">
+
+<h3>Progres Pengerjaan</h3>
+<div class="progress">
+<div id="progressBar"></div>
+</div>
+<p id="progressText">0% selesai</p>
+</section>
+
+<section class="card">
+<h2>🎯 Tujuan Kegiatan</h2>
+<ol>
+<li>Menganalisis hubungan panjang tali dengan periode dan frekuensi getaran.</li>
+<li>Menganalisis hubungan frekuensi, panjang gelombang dan cepat rambat.</li>
+<li>Menyelidiki pengaruh frekuensi dan amplitudo terhadap karakteristik bunyi.</li>
+<li>Menarik kesimpulan berdasarkan hasil percobaan.</li>
+</ol>
+
+<h2>📖 Petunjuk Pengerjaan</h2>
+<ol>
+<li>Pelajari materi Getaran, Gelombang dan Bunyi.</li>
+<li>Lakukan percobaan pada Lab Virtual.</li>
+<li>Catat minimal tiga pengamatan setiap percobaan.</li>
+<li>Impor data pengamatan ke LKPD.</li>
+<li>Jawablah pertanyaan berdasarkan hasil eksperimen.</li>
+<li>Simpan dan kumpulkan jawaban.</li>
+</ol>
+
+<a class="btn" href="simulasi.html">
+🔬 Buka Lab Virtual
+</a>
+
+<button id="importBtn">
+📥 Impor Data Percobaan
+</button>
+
+<div class="info" id="labStatus">
+Data percobaan belum diperiksa.
+</div>
+</section>
+
+<section class="card">
+<h2>⏱️ Misi 1: Penyelidikan Getaran</h2>
+
+<div class="info">
+Bagaimana panjang tali memengaruhi
+periode dan frekuensi bandul?
+</div>
+
+<label for="hipotesis1">Hipotesis Awal</label>
+<textarea id="hipotesis1"
+placeholder="Tuliskan dugaanmu..."></textarea>
+
+<h3>Alat dan Bahan</h3>
+<p>Simulasi bandul sederhana, tali virtual,
+beban bandul dan perangkat digital.</p>
+
+<h3>Langkah Percobaan</h3>
+<ol>
+<li>Buka simulasi getaran.</li>
+<li>Gunakan sudut simpangan yang sama.</li>
+<li>Ubah panjang tali sebanyak tiga variasi.</li>
+<li>Catat periode dan frekuensinya.</li>
+</ol>
+
+<h3>Hasil Pengamatan</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>L (cm)</th>
+<th>Sudut (°)</th>
+<th>T (s)</th>
+<th>f (Hz)</th>
+</tr>
+</thead>
+<tbody id="table1"></tbody>
+</table>
+</div>
+
+<label for="g1">
+1. Apa yang terjadi pada periode ketika
+panjang tali diperbesar?
+</label>
+<textarea id="g1"></textarea>
+
+<label for="g2">
+2. Bagaimana hubungan periode dan frekuensi?
+</label>
+<textarea id="g2"></textarea>
+
+<label for="g3">
+3. Jika bandul melakukan 20 getaran
+dalam 10 sekon, hitung frekuensi
+dan periodenya.
+</label>
+<textarea id="g3"
+placeholder="Tuliskan rumus dan perhitungan...">
+</textarea>
+
+<label for="kesimpulan1">
+Kesimpulan Percobaan Getaran
+</label>
+<textarea id="kesimpulan1"></textarea>
+</section>
+
+<section class="card">
+<h2>🌊 Misi 2: Penyelidikan Gelombang</h2>
+
+<div class="info">
+Bagaimana hubungan frekuensi, panjang
+gelombang dan cepat rambat gelombang?
+</div>
+
+<label for="hipotesis2">Hipotesis Awal</label>
+<textarea id="hipotesis2"></textarea>
+
+<h3>Alat dan Bahan</h3>
+<p>Simulasi gelombang transversal
+dan longitudinal serta perangkat digital.</p>
+
+<h3>Langkah Percobaan</h3>
+<ol>
+<li>Amati gelombang transversal dan longitudinal.</li>
+<li>Ubah frekuensi dan panjang gelombang.</li>
+<li>Amati cepat rambat pada setiap variasi.</li>
+<li>Ubah amplitudo dengan frekuensi dan panjang gelombang tetap.</li>
+<li>Catat hasil pengamatan.</li>
+</ol>
+
+<h3>Hasil Pengamatan</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Jenis</th>
+<th>f (Hz)</th>
+<th>λ (m)</th>
+<th>A (cm)</th>
+<th>v (m/s)</th>
+</tr>
+</thead>
+<tbody id="table2"></tbody>
+</table>
+</div>
+
+<label for="w1">
+1. Apa perbedaan gelombang transversal
+dan longitudinal berdasarkan arah getarnya?
+</label>
+<textarea id="w1"></textarea>
+
+<label for="w2">
+2. Apakah perubahan amplitudo
+memengaruhi cepat rambat pada model ini?
+Jelaskan.
+</label>
+<textarea id="w2"></textarea>
+
+<label for="w3">
+3. Gelombang memiliki frekuensi 4 Hz
+dan panjang gelombang 3 m.
+Hitung cepat rambatnya.
+</label>
+<textarea id="w3"></textarea>
+
+<label for="kesimpulan2">
+Kesimpulan Percobaan Gelombang
+</label>
+<textarea id="kesimpulan2"></textarea>
+</section>
+
+<section class="card">
+<h2>🔊 Misi 3: Penyelidikan Bunyi</h2>
+
+<div class="info">
+Mengapa bunyi dapat terdengar tinggi,
+rendah, kuat atau lemah?
+</div>
+
+<label for="hipotesis3">Hipotesis Awal</label>
+<textarea id="hipotesis3"></textarea>
+
+<h3>Alat dan Bahan</h3>
+<p>Simulasi bunyi, pengeras suara
+dan perangkat digital.</p>
+
+<h3>Langkah Percobaan</h3>
+<ol>
+<li>Atur volume perangkat pada tingkat rendah.</li>
+<li>Ubah frekuensi dengan amplitudo tetap.</li>
+<li>Dengarkan perubahan tinggi nada.</li>
+<li>Ubah amplitudo dengan frekuensi tetap.</li>
+<li>Catat dan bandingkan hasil percobaan.</li>
+</ol>
+
+<h3>Hasil Pengamatan</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>f (Hz)</th>
+<th>Amplitudo (%)</th>
+<th>Jenis</th>
+<th>λ (m)</th>
+</tr>
+</thead>
+<tbody id="table3"></tbody>
+</table>
+</div>
+
+<label for="b1">
+1. Bagaimana pengaruh frekuensi
+terhadap tinggi nada?
+</label>
+<textarea id="b1"></textarea>
+
+<label for="b2">
+2. Bagaimana pengaruh amplitudo
+terhadap kuat lemahnya bunyi?
+</label>
+<textarea id="b2"></textarea>
+
+<label for="b3">
+3. Mengapa bunyi tidak dapat
+merambat di ruang hampa?
+</label>
+<textarea id="b3"></textarea>
+
+<label for="kesimpulan3">
+Kesimpulan Percobaan Bunyi
+</label>
+<textarea id="kesimpulan3"></textarea>
+</section>
+
+<section class="card">
+<h2>🏆 Tantangan Berpikir Kritis</h2>
+
+<label for="k1">
+Mengapa astronaut menggunakan alat
+komunikasi radio ketika berada di luar
+pesawat ruang angkasa?
+</label>
+<textarea id="k1"></textarea>
+
+<label for="k2">
+Berikan tiga contoh penerapan konsep
+getaran, gelombang dan bunyi
+dalam kehidupan sehari-hari.
+</label>
+<textarea id="k2"></textarea>
+
+<label for="kesimpulanAkhir">
+Kesimpulan Keseluruhan
+</label>
+<textarea id="kesimpulanAkhir"></textarea>
+
+<button class="secondary" id="saveBtn">
+💾 Simpan Jawaban Sementara
+</button>
+
+<button id="submitBtn">
+✅ Kumpulkan LKPD
+</button>
+
+<div id="message" role="status"></div>
+
+<a class="btn" id="nextPage"
+href="evaluasi.html">
+Lanjut Evaluasi →
+</a>
+</section>
+
+</main>
+
+<footer>
+Science Quest 2.0 © 2026
+</footer>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const fields = [
+"nama","kelas","kelompok",
+"hipotesis1","g1","g2","g3","kesimpulan1",
+"hipotesis2","w1","w2","w3","kesimpulan2",
+"hipotesis3","b1","b2","b3","kesimpulan3",
+"k1","k2","kesimpulanAkhir"
+];
+
+const required = fields.filter(
+id => id !== "kelompok"
+);
+
+let observations = {
+pendulum:[],
+wave:[],
+sound:[]
+};
+
+function message(text){
+$("message").style.display="block";
+$("message").textContent=text;
+}
+
+function updateProgress(){
+const answered=required.filter(
+id=>$(id).value.trim()!==""
+).length;
+
+const progress=Math.round(
+answered/required.length*100
+);
+
+$("progressBar").style.width=progress+"%";
+
+$("progressText").textContent=
+progress+"% kolom terisi";
+}
+
+function number(value,digits){
+const n=Number(value);
+return Number.isFinite(n)
+? n.toFixed(digits)
+: "-";
+}
+
+function fillTable(id,rows,columns){
+const tbody=$(id);
+tbody.replaceChildren();
+
+if(rows.length===0){
+const tr=document.createElement("tr");
+const td=document.createElement("td");
+td.colSpan=columns;
+td.textContent="Belum ada data pengamatan.";
+tr.appendChild(td);
+tbody.appendChild(tr);
+return;
+}
+
+rows.forEach(row=>{
+const tr=document.createElement("tr");
+row.forEach(value=>{
+const td=document.createElement("td");
+td.textContent=value;
+tr.appendChild(td);
+});
+tbody.appendChild(tr);
+});
+}
+
+function renderTables(){
+
+fillTable("table1",
+observations.pendulum.map((d,i)=>[
+i+1,d.length,d.angle,
+number(d.period,2),
+number(d.frequency,2)
+]),5);
+
+fillTable("table2",
+observations.wave.map((d,i)=>[
+i+1,
+d.type==="transverse"
+?"Transversal":"Longitudinal",
+d.frequency,d.wavelength,
+d.amplitude,d.speed
+]),6);
+
+fillTable("table3",
+observations.sound.map((d,i)=>[
+i+1,d.frequency,d.volume,
+d.category,number(d.wavelength,3)
+]),5);
+
+$("labStatus").textContent=
+"Data tersedia: Getaran "+
+observations.pendulum.length+
+", Gelombang "+
+observations.wave.length+
+", Bunyi "+
+observations.sound.length+
+" pengamatan.";
+}
+
+function importData(){
+try{
+const raw=localStorage.getItem(
+"scienceQuestLabData"
+);
+
+if(!raw){
+$("labStatus").textContent=
+"Belum ada data. Lakukan Lab Virtual dahulu.";
+return;
+}
+
+const data=JSON.parse(raw);
+
+["pendulum","wave","sound"].forEach(key=>{
+observations[key]=Array.isArray(data[key])
+?data[key]:[];
+});
+
+renderTables();
+
+}catch(error){
+$("labStatus").textContent=
+"Data percobaan tidak dapat dibaca.";
+}
+}
+
+function saveAnswers(completed){
+const answers={};
+
+fields.forEach(id=>{
+answers[id]=$(id).value.trim();
+});
+
+const data={
+answers:answers,
+observations:observations,
+completed:completed,
+updatedAt:new Date().toISOString()
+};
+
+try{
+localStorage.setItem(
+"scienceQuestLKPDData",
+JSON.stringify(data)
+);
+
+if(completed){
+localStorage.setItem(
+"scienceQuestLKPD","selesai"
+);
+}else{
+localStorage.removeItem(
+"scienceQuestLKPD"
+);
+}
+
+return true;
+
+}catch(error){
+message("Penyimpanan browser tidak tersedia.");
+return false;
+}
+}
+
+function loadAnswers(){
+try{
+const raw=localStorage.getItem(
+"scienceQuestLKPDData"
+);
+
+if(!raw)return;
+
+const data=JSON.parse(raw);
+
+fields.forEach(id=>{
+$(id).value=data.answers?.[id]||"";
+});
+
+if(data.observations){
+["pendulum","wave","sound"].forEach(key=>{
+observations[key]=
+Array.isArray(data.observations[key])
+?data.observations[key]:[];
+});
+}
+
+if(data.completed){
+$("nextPage").style.display="inline-block";
+}
+
+}catch(error){
+console.warn(error);
+}
+}
+
+fields.forEach(id=>{
+$(id).addEventListener("input",()=>{
+updateProgress();
+$("nextPage").style.display="none";
+});
+});
+
+$("importBtn").onclick=()=>{
+importData();
+$("nextPage").style.display="none";
+};
+
+$("saveBtn").onclick=()=>{
+if(saveAnswers(false)){
+$("nextPage").style.display="none";
+message("Jawaban sementara berhasil disimpan.");
+}
+};
+
+$("submitBtn").onclick=()=>{
+
+const empty=required.find(
+id=>$(id).value.trim()===""
+);
+
+if(empty){
+message("Lengkapi seluruh kolom wajib.");
+$(empty).focus();
+return;
+}
+
+const enough=[
+"pendulum","wave","sound"
+].every(key=>observations[key].length>=3);
+
+if(!enough){
+message(
+"Lengkapi minimal tiga pengamatan pada setiap percobaan Lab Virtual."
+);
+return;
+}
+
+if(saveAnswers(true)){
+message(
+"🎉 LKPD selesai dan tersimpan di browser ini!"
+);
+$("nextPage").style.display="inline-block";
+}
+
+};
+
+loadAnswers();
+renderTables();
+importData();
+updateProgress();
+
+</script>
+</body>
+</html>
