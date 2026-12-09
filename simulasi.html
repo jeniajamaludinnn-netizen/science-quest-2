@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science Quest - Lab Virtual</title>
+
+<style>
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f0fdfa;
+color:#164e63;
+}
+
+header{
+background:linear-gradient(135deg,#0f766e,#0891b2);
+color:white;
+padding:25px;
+text-align:center;
+}
+
+header a{
+color:white;
+text-decoration:none;
+display:block;
+text-align:left;
+}
+
+main{
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+h1,h2,h3{
+margin-top:10px;
+}
+
+.tabs{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:20px;
+}
+
+button{
+border:none;
+border-radius:12px;
+padding:14px 18px;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+background:#0d9488;
+color:white;
+}
+
+button:hover{
+background:#0f766e;
+}
+
+.tabs button{
+flex:1;
+min-width:100px;
+background:#cffafe;
+color:#155e75;
+}
+
+.tabs button.active{
+background:#0891b2;
+color:white;
+}
+
+.lab{
+display:none;
+background:white;
+border-radius:22px;
+padding:22px;
+box-shadow:0 5px 20px #00000012;
+}
+
+.lab.active{
+display:block;
+}
+
+.instructions{
+background:#ecfeff;
+border-left:5px solid #06b6d4;
+padding:16px;
+border-radius:10px;
+line-height:1.7;
+}
+
+canvas{
+width:100%;
+height:auto;
+background:#0f172a;
+border-radius:16px;
+margin:15px 0;
+}
+
+.control{
+background:#f0fdfa;
+padding:15px;
+margin:12px 0;
+border-radius:12px;
+}
+
+label{
+display:block;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+input[type=range]{
+width:100%;
+accent-color:#0d9488;
+}
+
+.result{
+background:#ccfbf1;
+border-radius:15px;
+padding:20px;
+margin:15px 0;
+text-align:center;
+font-size:19px;
+font-weight:bold;
+line-height:1.8;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin:18px 0;
+font-size:14px;
+}
+
+th,td{
+padding:10px;
+border:1px solid #cbd5e1;
+text-align:center;
+}
+
+th{
+background:#0f766e;
+color:white;
+}
+
+.table-wrap{
+overflow-x:auto;
+}
+
+textarea{
+width:100%;
+min-height:110px;
+padding:14px;
+border:1px solid #94a3b8;
+border-radius:12px;
+font-family:inherit;
+font-size:15px;
+}
+
+select{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:1px solid #94a3b8;
+}
+
+.actions{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin:15px 0;
+}
+
+.secondary{
+background:#64748b;
+}
+
+.danger{
+background:#dc2626;
+}
+
+.finish{
+display:block;
+text-align:center;
+background:#16a34a;
+color:white;
+padding:17px;
+border-radius:15px;
+text-decoration:none;
+font-weight:bold;
+margin-top:25px;
+}
+
+footer{
+text-align:center;
+padding:25px;
+color:#64748b;
+}
+
+#message{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+background:#134e4a;
+color:white;
+padding:15px 22px;
+border-radius:12px;
+display:none;
+z-index:100;
+max-width:90%;
+}
+
+@media(max-width:600px){
+main{
+padding:12px;
+}
+
+.lab{
+padding:15px;
+}
+
+button{
+font-size:13px;
+}
+
+h1{
+font-size:25px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="student.html">
+← Kembali ke Dashboard
+</a>
+
+<h1>🔬 Science Quest Laboratory</h1>
+
+<p>
+Eksplorasi • Eksperimen • Penemuan
+</p>
+
+<p>
+Getaran, Gelombang dan Bunyi
+</p>
+</header>
+
+<main>
+
+<div class="tabs">
+
+<button class="active" data-lab="getaran">
+⏱️ Getaran
+</button>
+
+<button data-lab="gelombang">
+🌊 Gelombang
+</button>
+
+<button data-lab="bunyi">
+🔊 Bunyi
+</button>
+
+</div>
+
+<!-- LAB GETARAN -->
+
+<section class="lab active" id="getaran">
+
+<h2>⏱️ Eksperimen 1: Bandul Sederhana</h2>
+
+<div class="instructions">
+
+<strong>Tujuan Percobaan</strong>
+
+<p>
+Menyelidiki hubungan panjang tali
+dengan periode dan frekuensi getaran.
+</p>
+
+<strong>Petunjuk:</strong>
+
+<ol>
+<li>Atur panjang tali bandul.</li>
+<li>Amati gerakan bandul.</li>
+<li>Catat periode dan frekuensinya.</li>
+<li>Lakukan minimal tiga variasi panjang tali.</li>
+<li>Tuliskan kesimpulan berdasarkan data.</li>
+</ol>
+
+</div>
+
+<canvas id="pendulumCanvas"
+width="600" height="330">
+</canvas>
+
+<div class="control">
+
+<label>
+Panjang tali:
+<span id="lengthValue">50</span> cm
+</label>
+
+<input type="range"
+id="length"
+min="20" max="100"
+step="10" value="50">
+
+</div>
+
+<div class="control">
+
+<label>
+Sudut simpangan:
+<span id="angleValue">10</span>°
+</label>
+
+<input type="range"
+id="angle"
+min="5" max="15"
+value="10">
+
+</div>
+
+<div class="result">
+
+<div id="periodResult"></div>
+
+<div id="frequencyResult"></div>
+
+</div>
+
+<p>
+Rumus periode bandul sederhana
+untuk sudut simpangan kecil:
+</p>
+
+<p><strong>T = 2π√(L/g)</strong></p>
+
+<p><strong>f = 1/T</strong></p>
+
+<div class="actions">
+
+<button id="pendulumToggle">
+⏸ Jeda
+</button>
+
+<button id="recordPendulum">
+📝 Catat Data
+</button>
+
+<button class="danger" id="clearPendulum">
+Hapus Data
+</button>
+
+</div>
+
+<h3>📋 Tabel Hasil Pengamatan</h3>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+<tr>
+<th>No.</th>
+<th>Panjang (cm)</th>
+<th>Sudut (°)</th>
+<th>Periode (s)</th>
+<th>Frekuensi (Hz)</th>
+</tr>
+</thead>
+
+<tbody id="pendulumTable"></tbody>
+
+</table>
+
+</div>
+
+<h3>💡 Pertanyaan Analisis</h3>
+
+<p>
+Bagaimana pengaruh panjang tali terhadap
+periode dan frekuensi bandul?
+</p>
+
+<textarea id="pendulumConclusion"
+placeholder="Tuliskan kesimpulanmu...">
+</textarea>
+
+<button id="savePendulum">
+💾 Simpan Hasil Percobaan
+</button>
+
+</section>
+
+<!-- LAB GELOMBANG -->
+
+<section class="lab" id="gelombang">
+
+<h2>🌊 Eksperimen 2: Gelombang</h2>
+
+<div class="instructions">
+
+<strong>Tujuan Percobaan</strong>
+
+<p>
+Menganalisis hubungan frekuensi,
+panjang gelombang, amplitudo,
+dan cepat rambat gelombang.
+</p>
+
+<ol>
+<li>Pilih jenis gelombang.</li>
+<li>Ubah frekuensi dan panjang gelombang.</li>
+<li>Amati perubahan bentuk gelombang.</li>
+<li>Catat minimal tiga hasil percobaan.</li>
+</ol>
+
+</div>
+
+<div class="control">
+
+<label>Jenis Gelombang</label>
+
+<select id="waveType">
+
+<option value="transverse">
+Transversal
+</option>
+
+<option value="longitudinal">
+Longitudinal
+</option>
+
+</select>
+
+</div>
+
+<canvas id="waveCanvas"
+width="600" height="300">
+</canvas>
+
+<div class="control">
+
+<label>
+Frekuensi:
+<span id="waveFrequencyValue">2</span> Hz
+</label>
+
+<input type="range"
+id="waveFrequency"
+min="1" max="10" value="2">
+
+</div>
+
+<div class="control">
+
+<label>
+Panjang gelombang:
+<span id="wavelengthValue">2</span> m
+</label>
+
+<input type="range"
+id="wavelength"
+min="1" max="5" value="2">
+
+</div>
+
+<div class="control">
+
+<label>
+Amplitudo:
+<span id="amplitudeValue">20</span> cm
+</label>
+
+<input type="range"
+id="amplitude"
+min="5" max="50"
+step="5" value="20">
+
+</div>
+
+<div class="result">
+
+<div id="waveSpeed"></div>
+
+<div id="wavePeriod"></div>
+
+</div>
+
+<p><strong>v = λ × f</strong></p>
+
+<p>
+Model ini memungkinkan frekuensi dan
+panjang gelombang diatur secara bebas.
+Pada medium dengan cepat rambat tetap,
+keduanya saling menyesuaikan.
+</p>
+
+<div class="actions">
+
+<button id="waveToggle">
+⏸ Jeda
+</button>
+
+<button id="recordWave">
+📝 Catat Data
+</button>
+
+<button class="danger" id="clearWave">
+Hapus Data
+</button>
+
+</div>
+
+<h3>📋 Tabel Hasil Pengamatan</h3>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+<tr>
+<th>No.</th>
+<th>Jenis</th>
+<th>f (Hz)</th>
+<th>λ (m)</th>
+<th>A (cm)</th>
+<th>v (m/s)</th>
+</tr>
+</thead>
+
+<tbody id="waveTable"></tbody>
+
+</table>
+
+</div>
+
+<h3>💡 Pertanyaan Analisis</h3>
+
+<p>
+Bagaimana hubungan frekuensi dan panjang
+gelombang dengan cepat rambat gelombang?
+Apakah amplitudo mengubah cepat rambat
+pada model ini?
+</p>
+
+<textarea id="waveConclusion"
+placeholder="Tuliskan kesimpulanmu...">
+</textarea>
+
+<button id="saveWave">
+💾 Simpan Hasil Percobaan
+</button>
+
+</section>
+
+<!-- LAB BUNYI -->
+
+<section class="lab" id="bunyi">
+
+<h2>🔊 Eksperimen 3: Karakteristik Bunyi</h2>
+
+<div class="instructions">
+
+<strong>Tujuan Percobaan</strong>
+
+<p>
+Menyelidiki pengaruh frekuensi terhadap
+tinggi nada dan amplitudo terhadap
+kuat lemahnya bunyi.
+</p>
+
+<ol>
+<li>Atur frekuensi bunyi.</li>
+<li>Atur amplitudo relatif.</li>
+<li>Tekan tombol dengarkan bunyi.</li>
+<li>Bandingkan bunyi dari beberapa pengaturan.</li>
+<li>Catat hasil pengamatan.</li>
+</ol>
+
+</div>
+
+<canvas id="soundCanvas"
+width="600" height="300">
+</canvas>
+
+<div class="control">
+
+<label>
+Frekuensi:
+<span id="soundFrequencyValue">440</span> Hz
+</label>
+
+<input type="range"
+id="soundFrequency"
+min="100" max="2000"
+step="10" value="440">
+
+</div>
+
+<div class="control">
+
+<label>
+Amplitudo relatif:
+<span id="volumeValue">20</span>%
+</label>
+
+<input type="range"
+id="volume"
+min="5" max="60"
+step="5" value="20">
+
+</div>
+
+<div class="result">
+
+<div id="soundCategory"></div>
+
+<div id="soundWavelength"></div>
+
+</div>
+
+<p>
+Gunakan volume perangkat yang rendah.
+Bunyi akan berhenti otomatis setelah
+tiga sekon.
+</p>
+
+<div class="actions">
+
+<button id="playSound">
+▶ Dengarkan Bunyi
+</button>
+
+<button class="secondary" id="stopSound">
+⏹ Hentikan
+</button>
+
+<button id="recordSound">
+📝 Catat Data
+</button>
+
+<button class="danger" id="clearSound">
+Hapus Data
+</button>
+
+</div>
+
+<h3>📋 Tabel Hasil Pengamatan</h3>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+<tr>
+<th>No.</th>
+<th>Frekuensi (Hz)</th>
+<th>Amplitudo (%)</th>
+<th>Jenis Bunyi</th>
+<th>λ (m)</th>
+</tr>
+</thead>
+
+<tbody id="soundTable"></tbody>
+
+</table>
+
+</div>
+
+<h3>💡 Pertanyaan Analisis</h3>
+
+<p>
+Apa yang terjadi pada tinggi nada ketika
+frekuensi diperbesar? Bagaimana pengaruh
+amplitudo terhadap kuat lemahnya bunyi?
+</p>
+
+<textarea id="soundConclusion"
+placeholder="Tuliskan kesimpulanmu...">
+</textarea>
+
+<button id="saveSound">
+💾 Simpan Hasil Percobaan
+</button>
+
+</section>
+
+<a href="lkpd.html" class="finish"
+id="finishLab">
+
+Selesaikan Lab Virtual → Lanjut LKPD
+
+</a>
+
+</main>
+
+<div id="message"></div>
+
+<footer>
+Science Quest 2.0 © 2026
+<br>
+Virtual Science Laboratory
+</footer>
+
+<script>
+
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const STORAGE_KEY = "scienceQuestLabData";
+
+let labData = {
+pendulum:[],
+wave:[],
+sound:[],
+conclusions:{
+pendulum:"",
+wave:"",
+sound:""
+},
+saved:{
+pendulum:false,
+wave:false,
+sound:false
+}
+};
+
+try{
+
+const oldData = localStorage.getItem(STORAGE_KEY);
+
+if(oldData){
+labData = JSON.parse(oldData);
+}
+
+}catch(error){
+console.warn(error);
+}
+
+let activeLab = "getaran";
+
+let pendulumRunning = true;
+let waveRunning = true;
+
+let pendulumPhase = 0;
+let wavePhase = 0;
+let soundPhase = 0;
+
+let lastTime = performance.now();
+
+let audioContext = null;
+let oscillator = null;
+let gainNode = null;
+let soundTimer = null;
+let messageTimer = null;
+
+function notify(text){
+
+$("message").textContent = text;
+$("message").style.display = "block";
+
+clearTimeout(messageTimer);
+
+messageTimer = setTimeout(()=>{
+
+$("message").style.display = "none";
+
+},2500);
+
+}
+
+function persist(){
+
+try{
+
+localStorage.setItem(
+STORAGE_KEY,
+JSON.stringify(labData)
+);
+
+return true;
+
+}catch(error){
+
+notify("Penyimpanan browser tidak tersedia.");
+
+return false;
+
+}
+
+}
+
+// NAVIGASI LAB
+
+document.querySelectorAll(".tabs button")
+.forEach(button=>{
+
+button.onclick = ()=>{
+
+stopAudio();
+
+document.querySelectorAll(".tabs button")
+.forEach(item=>{
+
+item.classList.remove("active");
+
+});
+
+document.querySelectorAll(".lab")
+.forEach(item=>{
+
+item.classList.remove("active");
+
+});
+
+button.classList.add("active");
+
+activeLab = button.dataset.lab;
+
+$(activeLab).classList.add("active");
+
+};
+
+});
+
+// LAB GETARAN
+
+function pendulumValues(){
+
+const length = Number($("length").value);
+
+const angle = Number($("angle").value);
+
+const period =
+2*Math.PI*Math.sqrt((length/100)/9.81);
+
+return {
+length,
+angle,
+period,
+frequency:1/period
+};
+
+}
+
+function updatePendulum(){
+
+const data = pendulumValues();
+
+$("lengthValue").textContent = data.length;
+
+$("angleValue").textContent = data.angle;
+
+$("periodResult").textContent =
+"Periode: "+data.period.toFixed(2)+" s";
+
+$("frequencyResult").textContent =
+"Frekuensi: "+data.frequency.toFixed(2)+" Hz";
+
+}
+
+$("length").oninput = updatePendulum;
+
+$("angle").oninput = updatePendulum;
+
+function drawPendulum(dt){
+
+const canvas = $("pendulumCanvas");
+
+const ctx = canvas.getContext("2d");
+
+const data = pendulumValues();
+
+if(pendulumRunning){
+
+pendulumPhase +=
+dt*2*Math.PI/data.period;
+
+}
+
+const angle =
+data.angle*Math.PI/180*
+Math.cos(pendulumPhase);
+
+const rope = 60+data.length*1.7;
+
+const x = 300+rope*Math.sin(angle);
+
+const y = 40+rope*Math.cos(angle);
+
+ctx.clearRect(0,0,600,330);
+
+ctx.fillStyle = "#0f172a";
+ctx.fillRect(0,0,600,330);
+
+ctx.strokeStyle = "#64748b";
+ctx.setLineDash([6,6]);
+
+ctx.beginPath();
+ctx.moveTo(300,40);
+ctx.lineTo(300,295);
+ctx.stroke();
+
+ctx.setLineDash([]);
+
+ctx.fillStyle = "#94a3b8";
+ctx.fillRect(220,25,160,15);
+
+ctx.strokeStyle = "#ffffff";
+ctx.lineWidth = 4;
+
+ctx.beginPath();
+ctx.moveTo(300,40);
+ctx.lineTo(x,y);
+ctx.stroke();
+
+ctx.fillStyle = "#2dd4bf";
+
+ctx.beginPath();
+ctx.arc(x,y,20,0,Math.PI*2);
+ctx.fill();
+
+ctx.fillStyle = "#ffffff";
+ctx.font = "18px Arial";
+
+ctx.fillText(
+"Bandul Sederhana",
+20,310
+);
+
+}
+
+$("pendulumToggle").onclick = ()=>{
+
+pendulumRunning = !pendulumRunning;
+
+$("pendulumToggle").textContent =
+pendulumRunning ? "⏸ Jeda" : "▶ Mulai";
+
+};
+
+$("recordPendulum").onclick = ()=>{
+
+labData.pendulum.push(pendulumValues());
+
+labData.saved.pendulum = false;
+
+renderTables();
+persist();
+
+notify("Data getaran dicatat!");
+
+};
+
+// LAB GELOMBANG
+
+function waveValues(){
+
+const frequency =
+Number($("waveFrequency").value);
+
+const wavelength =
+Number($("wavelength").value);
+
+const amplitude =
+Number($("amplitude").value);
+
+return {
+
+type:$("waveType").value,
+
+frequency,
+
+wavelength,
+
+amplitude,
+
+speed:frequency*wavelength,
+
+period:1/frequency
+
+};
+
+}
+
+function updateWave(){
+
+const data = waveValues();
+
+$("waveFrequencyValue").textContent =
+data.frequency;
+
+$("wavelengthValue").textContent =
+data.wavelength;
+
+$("amplitudeValue").textContent =
+data.amplitude;
+
+$("waveSpeed").textContent =
+"Cepat rambat: "+data.speed+" m/s";
+
+$("wavePeriod").textContent =
+"Periode: "+data.period.toFixed(2)+" s";
+
+}
+
+["waveFrequency","wavelength",
+"amplitude","waveType"].forEach(id=>{
+
+$(id).oninput = updateWave;
+
+});
+
+function drawWave(dt){
+
+const canvas = $("waveCanvas");
+
+const ctx = canvas.getContext("2d");
+
+const data = waveValues();
+
+if(waveRunning){
+
+wavePhase +=
+dt*data.frequency*Math.PI*2/3;
+
+}
+
+ctx.fillStyle = "#0f172a";
+
+ctx.fillRect(0,0,600,300);
+
+ctx.strokeStyle = "#475569";
+
+ctx.beginPath();
+
+ctx.moveTo(0,150);
+
+ctx.lineTo(600,150);
+
+ctx.stroke();
+
+if(data.type === "transverse"){
+
+ctx.beginPath();
+
+ctx.strokeStyle = "#22d3ee";
+
+ctx.lineWidth = 4;
+
+for(let x=0;x<=600;x++){
+
+const y = 150+
+data.amplitude*1.5*Math.sin(
+2*Math.PI*x/(data.wavelength*100)
+-wavePhase
+);
+
+if(x===0){
+ctx.moveTo(x,y);
+}else{
+ctx.lineTo(x,y);
+}
+
+}
+
+ctx.stroke();
+
+}else{
+
+for(let x=15;x<585;x+=14){
+
+const shift =
+data.amplitude/3*Math.sin(
+2*Math.PI*x/(data.wavelength*100)
+-wavePhase
+);
+
+for(let y=90;y<=210;y+=20){
+
+ctx.fillStyle = "#38bdf8";
+
+ctx.beginPath();
+
+ctx.arc(x+shift,y,4,0,Math.PI*2);
+
+ctx.fill();
+
+}
+
+}
+
+}
+
+ctx.fillStyle = "#ffffff";
+
+ctx.font = "18px Arial";
+
+ctx.fillText(
+
+data.type==="transverse"
+? "Gelombang Transversal"
+: "Gelombang Longitudinal",
+
+20,280
+
+);
+
+}
+
+$("waveToggle").onclick = ()=>{
+
+waveRunning = !waveRunning;
+
+$("waveToggle").textContent =
+waveRunning ? "⏸ Jeda" : "▶ Mulai";
+
+};
+
+$("recordWave").onclick = ()=>{
+
+labData.wave.push(waveValues());
+
+labData.saved.wave = false;
+
+renderTables();
+
+persist();
+
+notify("Data gelombang dicatat!");
+
+};
+
+// LAB BUNYI
+
+function soundValues(){
+
+const frequency =
+Number($("soundFrequency").value);
+
+const volume =
+Number($("volume").value);
+
+return {
+
+frequency,
+
+volume,
+
+category:"Audiosonik",
+
+wavelength:343/frequency
+
+};
+
+}
+
+function updateSound(){
+
+const data = soundValues();
+
+$("soundFrequencyValue").textContent =
+data.frequency;
+
+$("volumeValue").textContent =
+data.volume;
+
+$("soundCategory").textContent =
+"Jenis bunyi: "+data.category;
+
+$("soundWavelength").textContent =
+"Panjang gelombang: "+
+data.wavelength.toFixed(3)+" m";
+
+if(oscillator && audioContext){
+
+oscillator.frequency.setTargetAtTime(
+data.frequency,
+audioContext.currentTime,
+0.03
+);
+
+}
+
+if(gainNode && audioContext){
+
+gainNode.gain.setTargetAtTime(
+data.volume/1000,
+audioContext.currentTime,
+0.03
+);
+
+}
+
+}
+
+$("soundFrequency").oninput = updateSound;
+
+$("volume").oninput = updateSound;
+
+function drawSound(dt){
+
+const ctx =
+$("soundCanvas").getContext("2d");
+
+const data = soundValues();
+
+soundPhase += dt*5;
+
+ctx.fillStyle = "#0f172a";
+
+ctx.fillRect(0,0,600,300);
+
+ctx.strokeStyle = "#475569";
+
+ctx.beginPath();
+
+ctx.moveTo(0,150);
+
+ctx.lineTo(600,150);
+
+ctx.stroke();
+
+ctx.beginPath();
+
+ctx.strokeStyle = "#c084fc";
+
+ctx.lineWidth = 3;
+
+for(let x=0;x<=600;x++){
+
+const y =
+150+data.volume*1.5*Math.sin(
+x*data.frequency/12000-soundPhase
+);
+
+if(x===0){
+ctx.moveTo(x,y);
+}else{
+ctx.lineTo(x,y);
+}
+
+}
+
+ctx.stroke();
+
+ctx.fillStyle = "#ffffff";
+
+ctx.font = "17px Arial";
+
+ctx.fillText(
+"Ilustrasi Gelombang Bunyi",
+20,280
+);
+
+}
+
+function stopAudio(){
+
+clearTimeout(soundTimer);
+
+if(oscillator){
+
+try{
+oscillator.stop();
+oscillator.disconnect();
+}catch(error){
+console.warn(error);
+}
+
+oscillator = null;
+
+}
+
+if(gainNode){
+
+gainNode.disconnect();
+
+gainNode = null;
+
+}
+
+}
+
+$("playSound").onclick = async ()=>{
+
+stopAudio();
+
+try{
+
+const Audio =
+window.AudioContext ||
+window.webkitAudioContext;
+
+if(!Audio){
+
+notify("Browser tidak mendukung audio.");
+
+return;
+
+}
+
+audioContext =
+audioContext || new Audio();
+
+await audioContext.resume();
+
+const data = soundValues();
+
+oscillator =
+audioContext.createOscillator();
+
+gainNode =
+audioContext.createGain();
+
+oscillator.type = "sine";
+
+oscillator.frequency.value =
+data.frequency;
+
+gainNode.gain.value =
+data.volume/1000;
+
+oscillator.connect(gainNode);
+
+gainNode.connect(
+audioContext.destination
+);
+
+oscillator.start();
+
+soundTimer = setTimeout(
+stopAudio,3000
+);
+
+}catch(error){
+
+notify("Bunyi tidak dapat diputar.");
+
+}
+
+};
+
+$("stopSound").onclick = stopAudio;
+
+$("recordSound").onclick = ()=>{
+
+labData.sound.push(soundValues());
+
+labData.saved.sound = false;
+
+renderTables();
+
+persist();
+
+notify("Data bunyi dicatat!");
+
+};
+
+// TABEL PENGAMATAN
+
+function renderTables(){
+
+$("pendulumTable").innerHTML =
+labData.pendulum.map((d,i)=>`
+
+<tr>
+<td>${i+1}</td>
+<td>${d.length}</td>
+<td>${d.angle}</td>
+<td>${d.period.toFixed(2)}</td>
+<td>${d.frequency.toFixed(2)}</td>
+</tr>
+
+`).join("");
+
+$("waveTable").innerHTML =
+labData.wave.map((d,i)=>`
+
+<tr>
+<td>${i+1}</td>
+<td>${d.type==="transverse"
+?"Transversal":"Longitudinal"}</td>
+<td>${d.frequency}</td>
+<td>${d.wavelength}</td>
+<td>${d.amplitude}</td>
+<td>${d.speed}</td>
+</tr>
+
+`).join("");
+
+$("soundTable").innerHTML =
+labData.sound.map((d,i)=>`
+
+<tr>
+<td>${i+1}</td>
+<td>${d.frequency}</td>
+<td>${d.volume}</td>
+<td>${d.category}</td>
+<td>${d.wavelength.toFixed(3)}</td>
+</tr>
+
+`).join("");
+
+}
+
+// HAPUS DATA
+
+function clearData(type){
+
+if(!confirm("Hapus data pengamatan ini?")){
+return;
+}
+
+labData[type] = [];
+
+labData.saved[type] = false;
+
+renderTables();
+
+persist();
+
+notify("Data pengamatan dihapus.");
+
+}
+
+$("clearPendulum").onclick =
+()=>clearData("pendulum");
+
+$("clearWave").onclick =
+()=>clearData("wave");
+
+$("clearSound").onclick =
+()=>clearData("sound");
+
+// SIMPAN KESIMPULAN
+
+function saveExperiment(type){
+
+const conclusion =
+$(type+"Conclusion").value.trim();
+
+if(labData[type].length<3){
+
+notify("Catat minimal tiga hasil pengamatan.");
+
+return;
+
+}
+
+if(type==="pendulum"){
+
+const lengths = new Set(
+labData.pendulum.map(d=>d.length)
+);
+
+if(lengths.size<3){
+
+notify("Gunakan tiga panjang tali berbeda.");
+
+return;
+
+}
+
+}
+
+if(!conclusion){
+
+notify("Tuliskan kesimpulan terlebih dahulu.");
+
+return;
+
+}
+
+labData.conclusions[type] = conclusion;
+
+labData.saved[type] = true;
+
+if(persist()){
+
+notify("Hasil percobaan berhasil disimpan!");
+
+}else{
+
+labData.saved[type] = false;
+
+}
+
+}
+
+$("savePendulum").onclick =
+()=>saveExperiment("pendulum");
+
+$("saveWave").onclick =
+()=>saveExperiment("wave");
+
+$("saveSound").onclick =
+()=>saveExperiment("sound");
+
+["pendulum","wave","sound"]
+.forEach(type=>{
+
+$(type+"Conclusion").value =
+labData.conclusions[type] || "";
+
+$(type+"Conclusion").oninput = ()=>{
+
+labData.saved[type] = false;
+
+};
+
+});
+
+// SELESAIKAN LAB
+
+$("finishLab").onclick = event=>{
+
+event.preventDefault();
+
+if(
+!labData.saved.pendulum ||
+!labData.saved.wave ||
+!labData.saved.sound
+){
+
+notify(
+"Selesaikan dan simpan ketiga percobaan dahulu."
+);
+
+return;
+
+}
+
+try{
+
+localStorage.setItem(
+"scienceQuestLab",
+"selesai"
+);
+
+}catch(error){
+
+notify("Progres tidak dapat disimpan.");
+
+return;
+
+}
+
+window.location.href = "lkpd.html";
+
+};
+
+// ANIMASI
+
+function animate(now){
+
+const dt =
+Math.min((now-lastTime)/1000,0.05);
+
+lastTime = now;
+
+if(activeLab==="getaran"){
+
+drawPendulum(dt);
+
+}else if(activeLab==="gelombang"){
+
+drawWave(dt);
+
+}else{
+
+drawSound(dt);
+
+}
+
+requestAnimationFrame(animate);
+
+}
+
+updatePendulum();
+
+updateWave();
+
+updateSound();
+
+renderTables();
+
+requestAnimationFrame(animate);
+
+window.addEventListener(
+"pagehide",
+stopAudio
+);
+
+</script>
+
+</body>
+</html>
