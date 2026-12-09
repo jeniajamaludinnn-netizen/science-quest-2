@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science Quest - Evaluasi</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f5f3ff;
+color:#312e81;
+}
+header{
+background:linear-gradient(135deg,#312e81,#7c3aed);
+color:white;
+padding:25px;
+text-align:center;
+}
+header a{
+display:block;
+text-align:left;
+color:white;
+text-decoration:none;
+}
+main{
+max-width:850px;
+margin:auto;
+padding:16px;
+}
+.card{
+background:white;
+border-radius:22px;
+padding:24px;
+margin:18px 0;
+box-shadow:0 5px 20px #00000012;
+}
+p,li{line-height:1.7}
+input{
+width:100%;
+padding:14px;
+border:1px solid #c4b5fd;
+border-radius:10px;
+font-size:16px;
+margin:8px 0 18px;
+}
+label{font-weight:bold}
+button,.btn{
+border:none;
+border-radius:12px;
+padding:14px 18px;
+background:#7c3aed;
+color:white;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+text-decoration:none;
+display:inline-block;
+}
+button:hover{background:#6d28d9}
+button:disabled{
+opacity:.4;
+cursor:not-allowed;
+}
+.secondary{background:#64748b}
+.hidden{display:none!important}
+.info{
+background:#ede9fe;
+padding:16px;
+border-radius:12px;
+}
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;
+}
+.timer{
+background:#fef3c7;
+color:#92400e;
+padding:12px;
+border-radius:10px;
+font-size:20px;
+font-weight:bold;
+}
+.progress{
+height:12px;
+background:#ede9fe;
+border-radius:20px;
+overflow:hidden;
+margin:15px 0;
+}
+#progressBar{
+height:100%;
+width:0%;
+background:#8b5cf6;
+transition:width .3s;
+}
+.option{
+display:block;
+width:100%;
+background:#f5f3ff;
+color:#312e81;
+border:2px solid #ddd6fe;
+text-align:left;
+margin:12px 0;
+line-height:1.5;
+}
+.option:hover{
+background:#ede9fe;
+}
+.option.selected{
+background:#ddd6fe;
+border-color:#7c3aed;
+}
+.navigation{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(42px,1fr));
+gap:8px;
+margin:20px 0;
+}
+.nav{
+padding:12px 5px;
+background:#e2e8f0;
+color:#334155;
+}
+.nav.answered{
+background:#16a34a;
+color:white;
+}
+.nav.current{
+outline:3px solid #8b5cf6;
+outline-offset:2px;
+}
+.actions{
+display:flex;
+justify-content:space-between;
+gap:10px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+.score{
+font-size:75px;
+font-weight:bold;
+text-align:center;
+color:#7c3aed;
+margin:15px 0;
+}
+.center{text-align:center}
+.review{
+border-left:5px solid #94a3b8;
+background:#f8fafc;
+padding:16px;
+border-radius:10px;
+margin:15px 0;
+}
+.correct{border-color:#16a34a}
+.wrong{border-color:#dc2626}
+.good{color:#15803d}
+.bad{color:#dc2626}
+footer{
+text-align:center;
+padding:25px;
+color:#64748b;
+}
+@media(max-width:600px){
+.card{padding:16px}
+h1{font-size:25px}
+button{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="student.html">
+← Kembali ke Dashboard
+</a>
+<h1>🏆 Final Science Challenge</h1>
+<p>Science Quest 2.0</p>
+<p>Getaran, Gelombang dan Bunyi</p>
+</header>
+
+<main>
+
+<section class="card" id="welcome">
+
+<h2>🎯 Siap Menghadapi Tantangan Akhir?</h2>
+
+<p>
+Buktikan kemampuanmu setelah menyelesaikan
+petualangan Science Quest!
+</p>
+
+<label for="nama">Nama Lengkap</label>
+<input id="nama" placeholder="Masukkan nama">
+
+<label for="kelas">Kelas</label>
+<input id="kelas" placeholder="Contoh: VIII A">
+
+<div class="info">
+<strong>Petunjuk Evaluasi</strong>
+<ul>
+<li>Jumlah soal: 20 pilihan ganda.</li>
+<li>Waktu pengerjaan: 30 menit.</li>
+<li>Jawaban benar bernilai 5 poin.</li>
+<li>Skor maksimal: 100.</li>
+<li>Target ketuntasan: 75.</li>
+<li>Kerjakan secara mandiri.</li>
+<li>Pembahasan muncul setelah selesai.</li>
+</ul>
+</div>
+
+<p id="welcomeMessage" role="status"></p>
+
+<button id="startBtn">
+🚀 Mulai Evaluasi
+</button>
+
+<button id="continueBtn"
+class="secondary hidden">
+Lanjutkan Pengerjaan
+</button>
+
+</section>
+
+<section class="card hidden" id="quiz">
+
+<div class="topbar">
+<strong id="questionNumber"></strong>
+<div class="timer" id="timer">30:00</div>
+</div>
+
+<div class="progress">
+<div id="progressBar"></div>
+</div>
+
+<p id="progressText"></p>
+
+<h2 id="questionText"></h2>
+
+<div id="options"></div>
+
+<div class="actions">
+
+<button class="secondary" id="prevBtn">
+← Sebelumnya
+</button>
+
+<button id="nextBtn">
+Selanjutnya →
+</button>
+
+</div>
+
+<h3>Navigasi Soal</h3>
+
+<div class="navigation" id="navigation"></div>
+
+<p>
+🟩 Sudah dijawab<br>
+⬜ Belum dijawab
+</p>
+
+<button id="submitBtn">
+✅ Kumpulkan Evaluasi
+</button>
+
+</section>
+
+<section class="card hidden" id="result">
+
+<div class="center">
+
+<h1 id="resultEmoji">🏆</h1>
+
+<h2>Hasil Evaluasi</h2>
+
+<p id="resultName"></p>
+
+<div class="score" id="score">0</div>
+
+<p id="resultStatus"></p>
+
+<p id="resultDetail"></p>
+
+<p id="resultMessage"></p>
+
+<p id="storageMessage"></p>
+
+</div>
+
+<div class="actions">
+
+<button id="reviewBtn">
+📖 Lihat Pembahasan
+</button>
+
+<button class="secondary" id="retryBtn">
+🔄 Ulangi Evaluasi
+</button>
+
+</div>
+
+<a href="refleksi-akhir.html" class="btn">
+Lanjut Refleksi Akhir →
+</a>
+
+</section>
+
+<section class="card hidden" id="reviewSection">
+
+<h2>📚 Pembahasan Jawaban</h2>
+
+<div id="reviewList"></div>
+
+<button id="backResult">
+Kembali ke Hasil
+</button>
+
+</section>
+
+</main>
+
+<footer>
+Science Quest 2.0 © 2026
+</footer>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const questions = [
+
+{
+q:"Gerak bolak-balik secara teratur melalui titik keseimbangan disebut...",
+o:["Gelombang","Getaran","Resonansi","Pemantulan"],
+a:1,
+e:"Getaran adalah gerak bolak-balik melalui titik keseimbangan."
+},
+
+{
+q:"Simpangan maksimum suatu benda yang bergetar disebut...",
+o:["Periode","Frekuensi","Amplitudo","Panjang gelombang"],
+a:2,
+e:"Amplitudo merupakan simpangan maksimum dari titik keseimbangan."
+},
+
+{
+q:"Bandul melakukan 40 getaran dalam 20 sekon. Frekuensinya adalah...",
+o:["0,5 Hz","2 Hz","20 Hz","40 Hz"],
+a:1,
+e:"f = n/t = 40/20 = 2 Hz."
+},
+
+{
+q:"Suatu benda bergetar dengan frekuensi 5 Hz. Periodenya adalah...",
+o:["0,2 s","0,5 s","5 s","10 s"],
+a:0,
+e:"T = 1/f = 1/5 = 0,2 sekon."
+},
+
+{
+q:"Jika panjang tali bandul diperbesar, pada simpangan kecil periodenya akan...",
+o:["Berkurang","Tetap","Bertambah","Menjadi nol"],
+a:2,
+e:"Periode bandul berbanding lurus dengan akar panjang tali."
+},
+
+{
+q:"Gelombang merupakan getaran yang merambat dengan membawa...",
+o:["Materi secara permanen","Energi","Seluruh partikel medium","Massa sumber"],
+a:1,
+e:"Gelombang memindahkan energi tanpa perpindahan materi secara permanen."
+},
+
+{
+q:"Arah getar gelombang transversal terhadap arah rambatnya adalah...",
+o:["Sejajar","Tegak lurus","Selalu melingkar","Tidak beraturan"],
+a:1,
+e:"Pada gelombang transversal, arah getar tegak lurus terhadap arah rambat."
+},
+
+{
+q:"Contoh gelombang longitudinal adalah...",
+o:["Gelombang cahaya","Gelombang pada tali yang digetarkan ke atas dan bawah","Gelombang bunyi di udara","Gelombang radio"],
+a:2,
+e:"Bunyi di udara merambat melalui rapatan dan renggangan."
+},
+
+{
+q:"Jarak antara dua puncak gelombang yang berurutan disebut...",
+o:["Amplitudo","Periode","Frekuensi","Panjang gelombang"],
+a:3,
+e:"Panjang gelombang adalah jarak antara dua titik berurutan yang sefase."
+},
+
+{
+q:"Gelombang memiliki frekuensi 5 Hz dan panjang gelombang 4 m. Cepat rambatnya adalah...",
+o:["1,25 m/s","9 m/s","20 m/s","25 m/s"],
+a:2,
+e:"v = f × λ = 5 × 4 = 20 m/s."
+},
+
+{
+q:"Gelombang merambat dengan kecepatan 12 m/s dan frekuensi 3 Hz. Panjang gelombangnya adalah...",
+o:["4 m","9 m","15 m","36 m"],
+a:0,
+e:"λ = v/f = 12/3 = 4 m."
+},
+
+{
+q:"Bunyi tidak dapat merambat melalui...",
+o:["Udara","Air","Besi","Ruang hampa"],
+a:3,
+e:"Bunyi adalah gelombang mekanik yang memerlukan medium."
+},
+
+{
+q:"Bunyi dengan frekuensi kurang dari 20 Hz disebut...",
+o:["Audiosonik","Infrasonik","Ultrasonik","Supersonik"],
+a:1,
+e:"Infrasonik memiliki frekuensi kurang dari 20 Hz."
+},
+
+{
+q:"Rentang frekuensi pendengaran manusia muda yang sehat secara umum adalah...",
+o:["0–10 Hz","20–200 Hz","20–20.000 Hz","Di atas 20.000 Hz"],
+a:2,
+e:"Rentang pendengaran manusia umumnya sekitar 20 Hz hingga 20.000 Hz."
+},
+
+{
+q:"Tinggi rendahnya nada terutama dipengaruhi oleh...",
+o:["Frekuensi","Amplitudo","Jarak pendengar","Warna sumber bunyi"],
+a:0,
+e:"Semakin tinggi frekuensi, semakin tinggi nada yang terdengar."
+},
+
+{
+q:"Pada kondisi pengamatan yang sama, bunyi dengan amplitudo lebih besar umumnya terdengar...",
+o:["Lebih rendah nadanya","Lebih lemah","Lebih kuat","Tidak terdengar"],
+a:2,
+e:"Amplitudo yang lebih besar berkaitan dengan intensitas bunyi yang lebih besar."
+},
+
+{
+q:"HOTS: Dua bandul memiliki panjang tali 25 cm dan 100 cm. Jika kondisi lainnya sama dan simpangan kecil, periode bandul kedua adalah...",
+o:["Setengah periode pertama","Sama dengan periode pertama","Dua kali periode pertama","Empat kali periode pertama"],
+a:2,
+e:"T berbanding lurus dengan √L. √(100/25) = 2."
+},
+
+{
+q:"HOTS: Frekuensi gelombang diperbesar dua kali pada medium dengan cepat rambat tetap. Panjang gelombangnya menjadi...",
+o:["Dua kali semula","Setengah semula","Empat kali semula","Tetap"],
+a:1,
+e:"Karena v = f × λ dan v tetap, frekuensi dan panjang gelombang berbanding terbalik."
+},
+
+{
+q:"HOTS: Kapal mengirim gelombang sonar ke dasar laut. Pantulan diterima setelah 2 sekon. Jika cepat rambat bunyi 1.500 m/s, kedalaman laut adalah...",
+o:["750 m","1.500 m","3.000 m","6.000 m"],
+a:1,
+e:"s = v × t / 2 = 1.500 × 2 / 2 = 1.500 m. Waktu mencakup perjalanan pergi dan kembali."
+},
+
+{
+q:"HOTS: Dua garpu tala memiliki frekuensi alami yang sama. Ketika satu garpu tala dibunyikan, garpu tala lainnya ikut bergetar. Peristiwa ini disebut...",
+o:["Pembiasan","Dispersi","Penyerapan","Resonansi"],
+a:3,
+e:"Resonansi terjadi ketika benda ikut bergetar akibat pengaruh getaran dengan frekuensi yang sesuai dengan frekuensi alaminya."
+}
+
+];
+
+const DRAFT_KEY="scienceQuestEvaluasiDraft";
+const RESULT_KEY="scienceQuestEvaluasiData";
+
+let student={nama:"",kelas:""};
+let answers=Array(questions.length).fill(null);
+let current=0;
+let deadline=0;
+let timerId=null;
+let finished=false;
+let active=false;
+let draft=null;
+
+function readStorage(key){
+try{
+return JSON.parse(localStorage.getItem(key));
+}catch(error){
+return null;
+}
+}
+
+function show(id){
+
+["welcome","quiz","result","reviewSection"]
+.forEach(item=>{
+$(item).classList.toggle("hidden",item!==id);
+});
+
+window.scrollTo(0,0);
+
+}
+
+function saveDraft(){
+
+if(finished || !active)return;
+
+try{
+
+localStorage.setItem(
+DRAFT_KEY,
+JSON.stringify({
+student,answers,current,deadline
+})
+);
+
+}catch(error){
+console.warn(error);
+}
+
+}
+
+function startQuiz(){
+
+const nama=$("nama").value.trim();
+const kelas=$("kelas").value.trim();
+
+if(!nama || !kelas){
+$("welcomeMessage").textContent=
+"Isi nama dan kelas terlebih dahulu.";
+return;
+}
+
+if(draft && !confirm(
+"Mulai evaluasi baru dan hapus pengerjaan sebelumnya?"
+)){
+return;
+}
+
+student={nama,kelas};
+
+answers=Array(questions.length).fill(null);
+
+current=0;
+finished=false;
+active=true;
+draft=null;
+
+deadline=Date.now()+30*60*1000;
+
+saveDraft();
+show("quiz");
+renderQuestion();
+startTimer();
+
+}
+
+function continueQuiz(){
+
+if(!draft)return;
+
+student=draft.student;
+answers=draft.answers;
+current=draft.current;
+deadline=draft.deadline;
+
+finished=false;
+active=true;
+
+show("quiz");
+renderQuestion();
+startTimer();
+
+}
+
+function renderQuestion(){
+
+const item=questions[current];
+
+$("questionNumber").textContent=
+"Soal "+(current+1)+" dari "+questions.length;
+
+$("questionText").textContent=item.q;
+
+$("options").replaceChildren();
+
+item.o.forEach((option,i)=>{
+
+const button=document.createElement("button");
+
+button.className="option";
+
+if(answers[current]===i){
+button.classList.add("selected");
+}
+
+button.textContent=
+String.fromCharCode(65+i)+". "+option;
+
+button.onclick=()=>{
+
+if(Date.now()>=deadline){
+finishQuiz();
+return;
+}
+
+answers[current]=i;
+
+saveDraft();
+renderQuestion();
+
+};
+
+$("options").appendChild(button);
+
+});
+
+$("prevBtn").disabled=current===0;
+
+$("nextBtn").disabled=
+current===questions.length-1;
+
+renderNavigation();
+
+}
+
+function renderNavigation(){
+
+const answered=answers.filter(
+a=>a!==null
+).length;
+
+$("progressBar").style.width=
+(answered/questions.length*100)+"%";
+
+$("progressText").textContent=
+answered+" dari "+questions.length+" soal dijawab";
+
+$("navigation").replaceChildren();
+
+questions.forEach((q,i)=>{
+
+const button=document.createElement("button");
+
+button.className="nav";
+
+button.textContent=i+1;
+
+if(answers[i]!==null){
+button.classList.add("answered");
+}
+
+if(current===i){
+button.classList.add("current");
+}
+
+button.onclick=()=>{
+
+current=i;
+saveDraft();
+renderQuestion();
+
+};
+
+$("navigation").appendChild(button);
+
+});
+
+}
+
+function startTimer(){
+
+clearInterval(timerId);
+
+function tick(){
+
+const remaining=Math.max(
+0,Math.ceil((deadline-Date.now())/1000)
+);
+
+const minutes=Math.floor(remaining/60);
+const seconds=remaining%60;
+
+$("timer").textContent=
+String(minutes).padStart(2,"0")+":"+
+String(seconds).padStart(2,"0");
+
+if(remaining===0){
+
+clearInterval(timerId);
+
+finishQuiz();
+
+}
+
+}
+
+timerId=setInterval(tick,250);
+tick();
+
+}
+
+function finishQuiz(){
+
+if(finished)return;
+
+finished=true;
+active=false;
+
+clearInterval(timerId);
+
+const correct=questions.filter(
+(q,i)=>answers[i]===q.a
+).length;
+
+const answered=answers.filter(
+a=>a!==null
+).length;
+
+const score=Math.round(
+correct/questions.length*100
+);
+
+const result={
+student,
+answers:[...answers],
+correct,
+wrong:answered-correct,
+unanswered:questions.length-answered,
+score,
+passed:score>=75,
+completed:true,
+finishedAt:new Date().toISOString()
+};
+
+let saved=false;
+
+try{
+
+localStorage.setItem(
+RESULT_KEY,
+JSON.stringify(result)
+);
+
+localStorage.setItem(
+"scienceQuestEvaluasi","selesai"
+);
+
+localStorage.removeItem(DRAFT_KEY);
+
+saved=true;
+
+}catch(error){
+console.warn(error);
+}
+
+draft=null;
+
+showResult(result,saved);
+
+}
+
+function showResult(result,saved=true){
+
+$("resultName").textContent=
+result.student.nama+" | "+result.student.kelas;
+
+$("score").textContent=result.score;
+
+$("resultEmoji").textContent=
+result.passed?"🏆":"💪";
+
+$("resultStatus").textContent=
+result.passed
+?"Target Ketuntasan Tercapai!"
+:"Target Ketuntasan Belum Tercapai";
+
+$("resultStatus").className=
+result.passed?"good":"bad";
+
+$("resultDetail").textContent=
+"Benar: "+result.correct+
+" | Salah: "+result.wrong+
+" | Kosong: "+result.unanswered;
+
+$("resultMessage").textContent=
+result.passed
+?"Selamat! Kamu telah menyelesaikan tantangan akhir Science Quest."
+:"Pelajari pembahasan dan coba kembali untuk meningkatkan pemahamanmu.";
+
+$("storageMessage").textContent=
+saved
+?"Nilai tersimpan pada browser ini."
+:"Nilai belum berhasil disimpan.";
+
+renderReview(result.answers);
+
+show("result");
+
+}
+
+function renderReview(resultAnswers){
+
+$("reviewList").replaceChildren();
+
+questions.forEach((q,i)=>{
+
+const correct=resultAnswers[i]===q.a;
+
+const card=document.createElement("div");
+
+card.className=
+"review "+(correct?"correct":"wrong");
+
+const title=document.createElement("h3");
+
+title.textContent=
+(correct?"✅ ":"❌ ")+(i+1)+". "+q.q;
+
+const yourAnswer=document.createElement("p");
+
+yourAnswer.textContent=
+"Jawabanmu: "+
+(resultAnswers[i]===null
+?"Tidak dijawab"
+:q.o[resultAnswers[i]]);
+
+const rightAnswer=document.createElement("p");
+
+rightAnswer.textContent=
+"Jawaban benar: "+q.o[q.a];
+
+rightAnswer.className="good";
+
+const explanation=document.createElement("p");
+
+explanation.textContent=
+"Pembahasan: "+q.e;
+
+card.append(
+title,yourAnswer,rightAnswer,explanation
+);
+
+$("reviewList").appendChild(card);
+
+});
+
+}
+
+$("startBtn").onclick=startQuiz;
+
+$("continueBtn").onclick=continueQuiz;
+
+$("prevBtn").onclick=()=>{
+
+if(current>0){
+current--;
+saveDraft();
+renderQuestion();
+}
+
+};
+
+$("nextBtn").onclick=()=>{
+
+if(current<questions.length-1){
+current++;
+saveDraft();
+renderQuestion();
+}
+
+};
+
+$("submitBtn").onclick=()=>{
+
+const empty=answers.filter(
+a=>a===null
+).length;
+
+const message=empty>0
+?"Masih ada "+empty+" soal kosong. Tetap kumpulkan?"
+:"Yakin ingin mengumpulkan evaluasi?";
+
+if(confirm(message)){
+finishQuiz();
+}
+
+};
+
+$("reviewBtn").onclick=()=>show("reviewSection");
+
+$("backResult").onclick=()=>show("result");
+
+$("retryBtn").onclick=()=>{
+
+if(!confirm(
+"Ulangi evaluasi? Hasil sebelumnya akan diganti setelah percobaan baru selesai."
+))return;
+
+$("continueBtn").classList.add("hidden");
+
+$("welcomeMessage").textContent="";
+
+show("welcome");
+
+};
+
+const lkpd=readStorage("scienceQuestLKPDData");
+
+if(lkpd && lkpd.answers){
+
+$("nama").value=lkpd.answers.nama||"";
+
+$("kelas").value=lkpd.answers.kelas||"";
+
+}
+
+draft=readStorage(DRAFT_KEY);
+
+const oldResult=readStorage(RESULT_KEY);
+
+if(draft && Array.isArray(draft.answers)
+&& draft.answers.length===questions.length){
+
+$("nama").value=draft.student.nama;
+
+$("kelas").value=draft.student.kelas;
+
+$("continueBtn").classList.remove("hidden");
+
+}else if(oldResult){
+
+$("nama").value=oldResult.student.nama;
+
+$("kelas").value=oldResult.student.kelas;
+
+showResult(oldResult);
+
+}
+
+window.addEventListener("pagehide",saveDraft);
+
+</script>
+
+</body>
+</html>
